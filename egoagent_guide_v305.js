@@ -95,6 +95,7 @@
   var WHOAMI = 'I am the guide to this site, not a person and not the AI that writes analyses. I find the passage on the EgoAgent site that best answers your question and read it to you. I cannot see cases, transcripts, analyses or notes.';
   var VOICE = 'A note on voice: your browser turns your speech into text, and with some browsers that happens on the browser maker’s own servers. EgoAgent keeps nothing of it. You can always type instead.';
   var voiceTold = false, emptyTold = false;
+  var SEEHOW = 'The therapist page has a short film of the workspace. Tap “See how it works” under the first line. The workspace itself, with three fictional sample patients to try, opens after you register. Registration is free.';
   var COUNT = 'Single sessions have no limit on their number. Several sessions read together count as that many sessions, up to 22 at a time. Longer spans are not priced yet.';
   var COST = 'Registration is free. The plan begins when you invite your first patient. The price shown, 20 dollars per month, is a placeholder. Your patients pay nothing.';
   var CUR = {
@@ -131,12 +132,12 @@
   function spaced(el) { var c = el.cloneNode(true); c.querySelectorAll('script,style,svg,button,select,input').forEach(function (x) { x.remove(); }); c.querySelectorAll('*').forEach(function (n) { n.after(' '); }); return c.textContent; }
   function harvest(root, where, out) {
     root.querySelectorAll('details').forEach(function (d) {
-      if (d.querySelector('details')) return; var s = d.querySelector('summary'); if (!s) return;
+      if (d.querySelector('details') || d.hasAttribute('data-gd-plain')) return; var s = d.querySelector('summary'); if (!s) return;
       var c = d.cloneNode(true); var cs = c.querySelector('summary'); if (cs) cs.remove(); c.querySelectorAll('script,style,svg,button,select,input').forEach(function (x) { x.remove(); });
       var q = clean(spaced(s)), a = clean(spaced(c)); if (q && a.length > 20) out.push({ q: q, a: a, where: where, el: d, faq: true });
     });
     root.querySelectorAll('h1,h2,h3').forEach(function (h) {
-      if (h.closest('details')) return; var parts = [], n = h.nextElementSibling, k = 0;
+      var hd = h.closest('details'); if (hd && !hd.hasAttribute('data-gd-plain')) return; var parts = [], n = (hd && h.closest('summary')) ? h.closest('summary').nextElementSibling : h.nextElementSibling, k = 0;
       while (n && k < 4 && !/^H[1-3]$/.test(n.tagName)) { if (n.tagName === 'P' || n.tagName === 'UL' || n.hasAttribute('data-gd-read')) parts.push(clean(spaced(n))); n = n.nextElementSibling; k++; }
       var a = parts.join(' '); if (a.length > 30) out.push({ q: clean(h.textContent), a: a, where: where, el: h });
     });
@@ -186,9 +187,10 @@
   function ask(q) {
     q = String(q || '').trim(); if (!q) { if (!emptyTold) { emptyTold = true; add('Type your question in the box first' + (SR ? ', or tap the microphone.' : '.'), 'g'); } try { inp.focus(); } catch (e) {} return; }
     emptyTold = false; add(q, 'u'); inp.value = '';
+    if (!isDemo && /\b(see how it works|demo|demonstration)\b/i.test(q)) { say(SEEHOW, 'From the therapist page'); return; }
     if (/\b(this page|on the page|page about|summar)/i.test(q)) {
       var heads = [], root = isDemo ? D.body : D.querySelector('main[id^="pane-"]:not([hidden])');
-      if (root) root.querySelectorAll('h1,h2').forEach(function (h) { if (!h.closest('details')) { var t = clean(h.textContent); if (t && heads.indexOf(t) < 0) heads.push(t); } });
+      if (root) root.querySelectorAll('h1,h2').forEach(function (h) { if (!h.closest('details') || h.closest('details').hasAttribute('data-gd-plain')) { var t = clean(h.textContent); if (t && heads.indexOf(t) < 0) heads.push(t); } });
       if (heads.length) { say('This page has these parts:\n' + heads.slice(0, 8).join('\n')); return; }
     }
     if (WORK[view()] && /\b(patient|miriam|transcript|session|note|analys)/i.test(q) && /\b(said|say|wrote|read|show|tell|what did)/i.test(q)) { say(NOSEE); return; }

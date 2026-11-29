@@ -1304,11 +1304,11 @@ summary > h3.q > span{font:inherit}
 
   <div class="t-argwrap"><svg class="trace trace-athena" viewBox="0 0 60 150" aria-hidden="true" focusable="false"><path d="M27 6 C24 6 21 9 21 13 C21 15 22 17 23 18 C20 19 18 22 18 25 L18 30 L36 30 L36 25 C36 22 34 19 31 18 C32 17 33 15 33 13 C33 9 30 6 27 6 Z" fill="#D6C29A" opacity=".85"/><path d="M23 8 C20 2 32 -2 38 4 C43 9 42 16 39 20 L35 17 C37 14 37 10 34 8 C31 6 25 6 23 8 Z" fill="#C4553F" opacity=".8"/><path d="M20 32 L36 32 L34 96 C34 104 32 112 28 118 C25 112 22 104 22 96 Z" fill="#D6C29A" opacity=".7"/><rect x="45" y="2" width="1.6" height="132" fill="#6FA88A" opacity=".75"/><circle cx="12" cy="52" r="8" fill="#6FA88A" opacity=".45"/></svg><div class="wrap"><div class="t-arg">
       <section id="t-field" data-name="One session, or the whole treatment" class="t-primary">
-        <details class="t-fold"><summary><h2>One session, or the whole treatment.</h2></summary>
+        <details class="t-fold" data-gd-plain><summary><h2>One session, or the whole treatment.</h2></summary>
         <p class="lede">EgoAgent can read a single session on its own. When you choose, it also reads a new session in light of the earlier ones, bringing back what returns, what shifts, and what develops. Patterns that are hard to hold in mind from week to week come into view.</p></details>
       </section>
       <section id="t-mind" data-name="Another perspective, not another authority" class="t-secondary"><svg class="trace trace-athena t2" viewBox="0 0 60 150" aria-hidden="true" focusable="false"><path d="M27 6 C24 6 21 9 21 13 C21 15 22 17 23 18 C20 19 18 22 18 25 L18 30 L36 30 L36 25 C36 22 34 19 31 18 C32 17 33 15 33 13 C33 9 30 6 27 6 Z" fill="#D6C29A" opacity=".85"/><path d="M23 8 C20 2 32 -2 38 4 C43 9 42 16 39 20 L35 17 C37 14 37 10 34 8 C31 6 25 6 23 8 Z" fill="#C4553F" opacity=".8"/><path d="M20 32 L36 32 L34 96 C34 104 32 112 28 118 C25 112 22 104 22 96 Z" fill="#D6C29A" opacity=".7"/><rect x="45" y="2" width="1.6" height="132" fill="#6FA88A" opacity=".75"/><circle cx="12" cy="52" r="8" fill="#6FA88A" opacity=".45"/></svg>
-        <details class="t-fold"><summary><h2>Another perspective, not another authority.</h2></summary>
+        <details class="t-fold" data-gd-plain><summary><h2>Another perspective, not another authority.</h2></summary>
         <p class="lede">EgoAgent can only think about the session. Drawing on the literature, it reflects on what was felt between the two of you without having experienced it. The formulations it offers are for you to consider, question, and develop.</p></details>
       </section>
   </div></div></div>
@@ -1352,7 +1352,7 @@ summary > h3.q > span{font:inherit}
     <div class="wrap">
       <div class="centre t-invin">
         <h2>If EgoAgent belongs in your work.</h2>
-        <p class="lede">Professional registration is free. Once you are registered, three fictional sample patients are there, so you can try the whole workspace first.</p>
+        <p class="lede">Professional registration is free. Once you are registered, you can open three fictional sample patients and try the whole workspace first.</p>
         <div class="heroacts"><a class="btn sea" href="#register">Meet your EgoAgent</a></div>
       </div>
     </div>
@@ -2588,21 +2588,30 @@ summary > h3.q > span{font:inherit}
   function film(wid,oid,vid,xid){
     var w=document.getElementById(wid),o=document.getElementById(oid),v=document.getElementById(vid),x=document.getElementById(xid);
     if(!w||!o||!v||!x) return;
-    function close(){ if(cur!==close) return; cur=null; try{v.pause();}catch(e){} try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen(); if(document.fullscreenElement)document.exitFullscreen();}catch(e){} o.hidden=true; aside(o,false); lock(false); try{v.currentTime=0;}catch(e){} try{w.focus();}catch(e){} }
-    function open(){ if(cur) return; cur=close; v.removeAttribute('controls'); o.hidden=false; lock(true); aside(o,true); try{v.currentTime=0;}catch(e){} var r=v.play(); if(r&&r.catch)r.catch(function(){}); try{x.focus();}catch(e){} }
-    w.addEventListener('click',open);
+    var y0=0;
+    /* closing puts the reader back exactly where they were; "away" means the page itself changed (Back, another address), so nothing is restored */
+    function close(away){ if(cur!==close) return; cur=null; try{v.pause();}catch(e){} try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen(); if(document.fullscreenElement)document.exitFullscreen();}catch(e){} o.hidden=true; aside(o,false); lock(false); try{v.currentTime=0;}catch(e){}
+      if(away!==true){ try{w.focus({preventScroll:true});}catch(e){} try{window.scrollTo({top:y0,behavior:'instant'});}catch(e){ window.scrollTo(0,y0); } } }
+    function open(){ if(cur) return; cur=close; y0=window.pageYOffset||0; v.removeAttribute('controls'); o.hidden=false; lock(true); aside(o,true); try{v.currentTime=0;}catch(e){} var r=v.play(); if(r&&r.catch)r.catch(function(){}); try{x.focus({preventScroll:true});}catch(e){} }
+    w.addEventListener('click',function(){ open(); });
     /* the film starts without the device's controls (their dark veil made the opening fade look black); a tap on the film brings them back */
     v.addEventListener('click',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); });
     v.addEventListener('touchend',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); },{passive:true});
-    x.addEventListener('click',close); v.addEventListener('ended',close);
+    x.addEventListener('click',function(){ close(); }); v.addEventListener('ended',function(){ close(); });
+    /* a key held down opens or closes once, not again and again */
+    [w,x].forEach(function(b){ b.addEventListener('keydown',function(e){ if(e.repeat&&(e.key==='Enter'||e.key===' ')) e.preventDefault(); }); });
+    /* by keyboard, Enter or Space on the film brings the device's controls, as a tap does */
+    v.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!v.hasAttribute('controls')){ e.preventDefault(); v.setAttribute('controls',''); } });
+    /* a swipe on the film is not a swipe on the page behind it */
+    ['touchstart','touchmove','touchend','touchcancel'].forEach(function(t){ o.addEventListener(t,function(e){ e.stopPropagation(); },{passive:true}); });
     v.addEventListener('webkitendfullscreen',function(){if(v.ended||(v.duration&&v.currentTime>v.duration-0.6))close();});
     /* Tab stays on the film's own two controls, also in browsers that do not know "inert" */
     o.addEventListener('keydown',function(e){ if(e.key!=='Tab') return; var a=document.activeElement; if(e.shiftKey&&(a===v||!o.contains(a))){ e.preventDefault(); x.focus(); } else if(!e.shiftKey&&(a===x||!o.contains(a))){ e.preventDefault(); v.focus(); } });
     if(!v.hasAttribute('tabindex')) v.setAttribute('tabindex','0');
   }
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) cur(); });
-  window.addEventListener('hashchange',function(){ if(cur) cur(); });
-  window.addEventListener('pagehide',function(){ if(cur) cur(); });
+  window.addEventListener('hashchange',function(){ if(cur) cur(true); });
+  window.addEventListener('pagehide',function(){ if(cur) cur(true); });
   film('watch','fsfilm','fsvideo','fsclose');
   film('t-watch','fsfilm2','fsvideo2','fsclose2');
 })();
