@@ -1088,6 +1088,7 @@ summary > h3.q > span{font:inherit}
 .t-bpanel p{grid-area:1/1;margin:0;color:#B4C4D1;line-height:1.5}
 .t-bpanel p b{color:var(--paper);font-weight:600}
 .t-bpanel p.off{visibility:hidden}
+.fsfilm{touch-action:none;overscroll-behavior:contain}
 .t-bsay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The Athena figure never shares a column with the assistant button (owner, 29 November 2026).
    The button's lane = its width (44px up to 600px wide, 58px above) + its 14px ring + 6px of air.
@@ -1101,7 +1102,7 @@ summary > h3.q > span{font:inherit}
 .trace-athena.t2{display:none}
 @media(min-width:760px){.t-argwrap > .trace-athena{display:none}
   #pane-therapists .t-secondary{position:relative}
-  .trace-athena.t2{display:block;top:auto;bottom:calc(100% - 16px);right:40px}}
+  .trace-athena.t2{display:block;top:auto;bottom:calc(100% - 16px);right:46px}}
 </style>
 <noscript><style>.t-bpanel{display:block}.t-bpanel p{margin:0 0 .8em}.t-bpanel p.off{visibility:visible}</style></noscript>
 </head>
@@ -1326,7 +1327,7 @@ summary > h3.q > span{font:inherit}
           <button type="button" class="t-badge" aria-pressed="false" aria-controls="t-bp">For you alone</button>
           <button type="button" class="t-badge" aria-pressed="false" aria-controls="t-bp">Deletion</button>
         </div>
-        <div class="t-bpanel" id="t-bp">
+        <div class="t-bpanel" id="t-bp" data-gd-read>
           <p><b>Verified clinicians only.</b> Access opens after your professional license is checked against the public licensing record and you sign a sworn professional affirmation.</p>
           <p class="off" aria-hidden="true"><b>Written patient consent.</b> Nothing is recorded until your patient signs. They can stop recording or withdraw consent at any time.</p>
           <p class="off" aria-hidden="true"><b>Audio deleted.</b> Each recording becomes a transcript, and the sound file is then permanently deleted.</p>
@@ -1334,7 +1335,7 @@ summary > h3.q > span{font:inherit}
           <p class="off" aria-hidden="true"><b>For you alone.</b> The analysis goes only to you. Sharing with a supervisor, a colleague, or research requires your patient&rsquo;s consent, item by item.</p>
           <p class="off" aria-hidden="true"><b>Deletion.</b> Transcripts are kept six months after the last session, in case the patient returns, then deleted. A patient can have them deleted sooner.</p>
         </div>
-        <p class="t-bsay" id="t-bsay" aria-live="polite"></p>
+        <div class="t-bsay" id="t-bsay" aria-live="polite"></div>
         <p class="t-thdetail">Full details of storage, access, retention, deletion, and vendors are on the <a class="t-quietlink" href="#privacy">Privacy &amp; Security page</a>.</p>
       </div>
     </div>
@@ -2076,20 +2077,7 @@ summary > h3.q > span{font:inherit}
   <video id="fsvideo" src="egoagent_film_v32_oct27_clean_endcard.mp4" poster="egoagent_film_v10_oct22_poster.jpg" playsinline controls preload="none"></video>
   <button class="fsx" id="fsclose" type="button" aria-label="Close the film"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14"/></svg></button>
 </div>
-<script>
-/* v261: the "Watch how it works" button opens the film full screen and plays it with sound; it closes
-   with the Close button, the Escape key, or by itself at the end */
-(function(){
-  var w=document.getElementById('watch'),o=document.getElementById('fsfilm'),v=document.getElementById('fsvideo'),x=document.getElementById('fsclose');
-  if(!w||!o||!v)return;
-  function open(){v.removeAttribute('controls');o.hidden=false;document.body.style.overflow='hidden';try{v.currentTime=0;}catch(e){} var r=v.play(); if(r&&r.catch)r.catch(function(){});}
-  function close(){try{v.pause();}catch(e){} try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen(); if(document.fullscreenElement)document.exitFullscreen();}catch(e){} o.hidden=true;document.body.style.overflow='';try{v.currentTime=0;}catch(e){} w.focus();}
-  w.addEventListener('click',open); /* v283: the film starts without the device's controls (their dark veil made the opening fade look black); a tap on the film brings them back */ v.addEventListener('click',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); }); v.addEventListener('touchend',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); },{passive:true}); x.addEventListener('click',close);
-  v.addEventListener('ended',close);
-  v.addEventListener('webkitendfullscreen',function(){if(v.ended||(v.duration&&v.currentTime>v.duration-0.6))close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.hidden)close();});
-})();
-</script>
+
 <script>
 /* v209: patient-page translations (Spanish, French, Italian, Serbian Latin, Serbian Cyrillic, Arabic (right to left)). Prepared text, stored here; nothing is sent anywhere.
    Pinned: therapist page and forms stay English for now. */
@@ -2586,18 +2574,37 @@ summary > h3.q > span{font:inherit}
 })();
 </script>
 <script>
-/* therapist page: "See how it works" plays the short film full screen; it closes with the Close button, the Escape key, or by itself at the end */
+/* Films: one player for the patient film and the therapist film (29 November 2026, after the independent check).
+   While a film is open: the page behind cannot scroll and cannot take focus, and no second film can open.
+   It closes with the Close button, the Escape key, the browser's Back button, or by itself at the end. */
 (function(){
-  var w=document.getElementById('t-watch'),o=document.getElementById('fsfilm2'),v=document.getElementById('fsvideo2'),x=document.getElementById('fsclose2');
-  if(!w||!o||!v)return;
-  function open(){v.removeAttribute('controls');o.hidden=false;document.body.style.overflow='hidden';try{v.currentTime=0;}catch(e){} var r=v.play(); if(r&&r.catch)r.catch(function(){}); try{x.focus();}catch(e){}}
-  function close(){try{v.pause();}catch(e){} try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen(); if(document.fullscreenElement)document.exitFullscreen();}catch(e){} o.hidden=true;document.body.style.overflow='';try{v.currentTime=0;}catch(e){} w.focus();}
-  w.addEventListener('click',open);
-  v.addEventListener('click',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); });
-  v.addEventListener('touchend',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); },{passive:true});
-  x.addEventListener('click',close); v.addEventListener('ended',close);
-  v.addEventListener('webkitendfullscreen',function(){if(v.ended||(v.duration&&v.currentTime>v.duration-0.6))close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.hidden)close();});
+  var cur=null;
+  function lock(on){ var h=document.documentElement,b=document.body; h.style.overflow=on?'hidden':''; b.style.overflow=on?'hidden':''; }
+  function aside(o,on){ var n=o; while(n&&n!==document.body){ var p=n.parentNode; if(!p) break;
+      Array.prototype.forEach.call(p.children,function(el){ if(el===n||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName)) return;
+        if(on){ if(!el.hasAttribute('inert')){ el.setAttribute('inert',''); el.setAttribute('data-film-inert',''); } }
+        else if(el.hasAttribute('data-film-inert')){ el.removeAttribute('inert'); el.removeAttribute('data-film-inert'); } });
+      n=p; } }
+  function film(wid,oid,vid,xid){
+    var w=document.getElementById(wid),o=document.getElementById(oid),v=document.getElementById(vid),x=document.getElementById(xid);
+    if(!w||!o||!v||!x) return;
+    function close(){ if(cur!==close) return; cur=null; try{v.pause();}catch(e){} try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen(); if(document.fullscreenElement)document.exitFullscreen();}catch(e){} o.hidden=true; aside(o,false); lock(false); try{v.currentTime=0;}catch(e){} try{w.focus();}catch(e){} }
+    function open(){ if(cur) return; cur=close; v.removeAttribute('controls'); o.hidden=false; lock(true); aside(o,true); try{v.currentTime=0;}catch(e){} var r=v.play(); if(r&&r.catch)r.catch(function(){}); try{x.focus();}catch(e){} }
+    w.addEventListener('click',open);
+    /* the film starts without the device's controls (their dark veil made the opening fade look black); a tap on the film brings them back */
+    v.addEventListener('click',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); });
+    v.addEventListener('touchend',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); },{passive:true});
+    x.addEventListener('click',close); v.addEventListener('ended',close);
+    v.addEventListener('webkitendfullscreen',function(){if(v.ended||(v.duration&&v.currentTime>v.duration-0.6))close();});
+    /* Tab stays on the film's own two controls, also in browsers that do not know "inert" */
+    o.addEventListener('keydown',function(e){ if(e.key!=='Tab') return; var a=document.activeElement; if(e.shiftKey&&(a===v||!o.contains(a))){ e.preventDefault(); x.focus(); } else if(!e.shiftKey&&(a===x||!o.contains(a))){ e.preventDefault(); v.focus(); } });
+    if(!v.hasAttribute('tabindex')) v.setAttribute('tabindex','0');
+  }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) cur(); });
+  window.addEventListener('hashchange',function(){ if(cur) cur(); });
+  window.addEventListener('pagehide',function(){ if(cur) cur(); });
+  film('watch','fsfilm','fsvideo','fsclose');
+  film('t-watch','fsfilm2','fsvideo2','fsclose2');
 })();
 </script>
 </body>

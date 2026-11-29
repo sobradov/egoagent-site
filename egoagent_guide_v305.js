@@ -137,7 +137,7 @@
     });
     root.querySelectorAll('h1,h2,h3').forEach(function (h) {
       if (h.closest('details')) return; var parts = [], n = h.nextElementSibling, k = 0;
-      while (n && k < 4 && !/^H[1-3]$/.test(n.tagName)) { if (n.tagName === 'P' || n.tagName === 'UL') parts.push(clean(spaced(n))); n = n.nextElementSibling; k++; }
+      while (n && k < 4 && !/^H[1-3]$/.test(n.tagName)) { if (n.tagName === 'P' || n.tagName === 'UL' || n.hasAttribute('data-gd-read')) parts.push(clean(spaced(n))); n = n.nextElementSibling; k++; }
       var a = parts.join(' '); if (a.length > 30) out.push({ q: clean(h.textContent), a: a, where: where, el: h });
     });
   }

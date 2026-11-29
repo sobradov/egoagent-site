@@ -1791,7 +1791,7 @@ $('egosay').onclick=function(){ var parts=[]; if(!$('egofirst').hidden) parts.pu
 })();
 (function(){
   var w=$('tourwatch'), o=$('fstour'), v=$('tourvid'), x=$('tourclose'), te=$('tourend'); if(!w||!o||!v) return;
-  if(!DEMO&&te){ te.remove(); te=null; }                                  /* signed in: no invitation to register at the end of the tour */
+  if(te){ te.remove(); te=null; }   /* the demo now opens only after registration: no invitation to register at the end of the tour */                                  /* signed in: no invitation to register at the end of the tour */
   var autoClose=null; function stopAuto(){ if(autoClose){ clearTimeout(autoClose); autoClose=null; } }
   function open(){ hush(); v.removeAttribute('controls'); o.hidden=false; document.body.style.overflow='hidden'; try{ v.currentTime=0; }catch(e){} var r=v.play(); if(r&&r.catch) r.catch(function(){}); x.focus(); }
   function close(){ stopAuto(); if(te) te.hidden=true; try{ v.pause(); }catch(e){} try{ if(v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); }catch(e){} o.hidden=true; document.body.style.overflow=''; try{ v.currentTime=0; }catch(e){} w.focus(); }
