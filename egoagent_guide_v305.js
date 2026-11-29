@@ -138,7 +138,7 @@
     });
     root.querySelectorAll('h1,h2,h3').forEach(function (h) {
       var hd = h.closest('details'); if (hd && !hd.hasAttribute('data-gd-plain')) return; var parts = [], n = (hd && h.closest('summary')) ? h.closest('summary').nextElementSibling : h.nextElementSibling, k = 0;
-      while (n && k < 4 && !/^H[1-3]$/.test(n.tagName)) { if (n.tagName === 'P' || n.tagName === 'UL' || n.hasAttribute('data-gd-read')) parts.push(clean(spaced(n))); n = n.nextElementSibling; k++; }
+      while (n && k < 4 && !/^H[1-3]$/.test(n.tagName)) { if (n.tagName === 'P' || n.tagName === 'UL' || n.hasAttribute('data-gd-read')) parts.push(clean(spaced(n))); if (!n.hasAttribute('data-gd-skip')) k++; n = n.nextElementSibling; }
       var a = parts.join(' '); if (a.length > 30) out.push({ q: clean(h.textContent), a: a, where: where, el: h });
     });
   }
@@ -187,7 +187,7 @@
   function ask(q) {
     q = String(q || '').trim(); if (!q) { if (!emptyTold) { emptyTold = true; add('Type your question in the box first' + (SR ? ', or tap the microphone.' : '.'), 'g'); } try { inp.focus(); } catch (e) {} return; }
     emptyTold = false; add(q, 'u'); inp.value = '';
-    if (!isDemo && /\b(see how it works|demo|demonstration)\b/i.test(q)) { say(SEEHOW, 'From the therapist page'); return; }
+    if (!isDemo && (/\bsee how (it|this|that)\s+works?\b|\bdemo\w*\b|\bdemonstrat\w*\b/i.test(q) || (/^(therapists|register|signin)$/.test(view()) && /\b(film|video|tour)s?\b/i.test(q)))) { say(SEEHOW, 'From the therapist page'); return; }
     if (/\b(this page|on the page|page about|summar)/i.test(q)) {
       var heads = [], root = isDemo ? D.body : D.querySelector('main[id^="pane-"]:not([hidden])');
       if (root) root.querySelectorAll('h1,h2').forEach(function (h) { if (!h.closest('details') || h.closest('details').hasAttribute('data-gd-plain')) { var t = clean(h.textContent); if (t && heads.indexOf(t) < 0) heads.push(t); } });

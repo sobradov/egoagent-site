@@ -1319,7 +1319,7 @@ summary > h3.q > span{font:inherit}
         <svg class="trace trace-thoth" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M8 84 L82 84 Q84 84 84 86 L84 92 Q84 94 82 94 L8 94 Z" fill="#C4553F" opacity=".8"/><path d="M14 84 C7 72 8 52 18 40 C24 30 33 22 43 20 C48 15 57 14 61 19 C63 21 63 24 62 26 L74 30 C77 31 77 36 73 37 L63 38 C61 42 60 46 60 50 C59 57 58 62 60 67 C64 71 65 76 62 80 C61 82 59 83 58 84 Z" fill="#6FB08E"/><path d="M60 26 C55 30 54 35 58 40" stroke="#0B1420" stroke-width="1.3" fill="none" opacity=".45"/><path d="M32 84 C30 74 34 66 44 62" stroke="#0B1420" stroke-width="1.2" fill="none" opacity=".35"/><path d="M51 26 L55 27" stroke="#0B1420" stroke-width="1.4" opacity=".5"/><path d="M12 82 C17 77 24 78 27 83" stroke="#6FB08E" stroke-width="2" fill="none" opacity=".9"/><path d="M44 6 A7 7 0 1 0 56 10 A5.6 5.6 0 1 1 44 6 Z" fill="#E6BC6A" opacity=".95"/></svg>
         <h2 class="t-pv-title">Privacy &amp; Security</h2>
         <p class="t-thline">Beyond a professional boundary, the working space opens only to verified clinicians.</p>
-        <div class="t-badges" id="t-badges" role="group" aria-label="Privacy and security, six points">
+        <div class="t-badges" id="t-badges" data-gd-skip role="group" aria-label="Privacy and security, six points">
           <button type="button" class="t-badge" aria-pressed="true" aria-controls="t-bp">Verified clinicians only</button>
           <button type="button" class="t-badge" aria-pressed="false" aria-controls="t-bp">Written patient consent</button>
           <button type="button" class="t-badge" aria-pressed="false" aria-controls="t-bp">Audio deleted</button>
@@ -1335,7 +1335,7 @@ summary > h3.q > span{font:inherit}
           <p class="off" aria-hidden="true"><b>For you alone.</b> The analysis goes only to you. Sharing with a supervisor, a colleague, or research requires your patient&rsquo;s consent, item by item.</p>
           <p class="off" aria-hidden="true"><b>Deletion.</b> Transcripts are kept six months after the last session, in case the patient returns, then deleted. A patient can have them deleted sooner.</p>
         </div>
-        <div class="t-bsay" id="t-bsay" aria-live="polite"></div>
+        <div class="t-bsay" id="t-bsay" data-gd-skip aria-live="polite"></div>
         <p class="t-thdetail">Full details of storage, access, retention, deletion, and vendors are on the <a class="t-quietlink" href="#privacy">Privacy &amp; Security page</a>.</p>
       </div>
     </div>
@@ -2590,8 +2590,9 @@ summary > h3.q > span{font:inherit}
     if(!w||!o||!v||!x) return;
     var y0=0;
     /* closing puts the reader back exactly where they were; "away" means the page itself changed (Back, another address), so nothing is restored */
-    function close(away){ if(cur!==close) return; cur=null; try{v.pause();}catch(e){} try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen(); if(document.fullscreenElement)document.exitFullscreen();}catch(e){} o.hidden=true; aside(o,false); lock(false); try{v.currentTime=0;}catch(e){}
-      if(away!==true){ try{w.focus({preventScroll:true});}catch(e){} try{window.scrollTo({top:y0,behavior:'instant'});}catch(e){ window.scrollTo(0,y0); } } }
+    function close(away){ if(cur!==close) return; cur=null; var wasFull=!!(document.fullscreenElement||v.webkitDisplayingFullscreen); try{v.pause();}catch(e){} try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen(); if(document.fullscreenElement)document.exitFullscreen();}catch(e){} o.hidden=true; aside(o,false); lock(false); try{v.currentTime=0;}catch(e){}
+      if(away!==true){ back(); if(wasFull){ var n=0, t=setInterval(function(){ if(cur||++n>12){ clearInterval(t); return; } if(!document.fullscreenElement&&document.activeElement!==w) back(); },120); } } }
+    function back(){ try{w.focus({preventScroll:true});}catch(e){} try{window.scrollTo({top:y0,behavior:'instant'});}catch(e){ window.scrollTo(0,y0); } }
     function open(){ if(cur) return; cur=close; y0=window.pageYOffset||0; v.removeAttribute('controls'); o.hidden=false; lock(true); aside(o,true); try{v.currentTime=0;}catch(e){} var r=v.play(); if(r&&r.catch)r.catch(function(){}); try{x.focus({preventScroll:true});}catch(e){} }
     w.addEventListener('click',function(){ open(); });
     /* the film starts without the device's controls (their dark veil made the opening fade look black); a tap on the film brings them back */
