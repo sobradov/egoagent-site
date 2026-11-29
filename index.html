@@ -1089,6 +1089,19 @@ summary > h3.q > span{font:inherit}
 .t-bpanel p b{color:var(--paper);font-weight:600}
 .t-bpanel p.off{visibility:hidden}
 .t-bsay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The Athena figure never shares a column with the assistant button (owner, 29 November 2026).
+   The button's lane = its width (44px up to 600px wide, 58px above) + its 14px ring + 6px of air.
+   One column (up to 759px): the figure stands beside the first title, left of the lane; that title keeps out of its way.
+   Two columns (760px and up): a second copy stands above the second title, inside the text column. */
+.t-argwrap > .trace-athena{right:78px}
+@media(max-width:759px){.t-argwrap > .trace-athena{height:84px;opacity:.53}
+  #t-field .t-fold > summary{min-height:52px}
+  #t-field .t-fold > summary h2{padding-right:92px}}
+@media(max-width:600px){.t-argwrap > .trace-athena{right:64px}}
+.trace-athena.t2{display:none}
+@media(min-width:760px){.t-argwrap > .trace-athena{display:none}
+  #pane-therapists .t-secondary{position:relative}
+  .trace-athena.t2{display:block;top:auto;bottom:calc(100% - 16px);right:40px}}
 </style>
 <noscript><style>.t-bpanel{display:block}.t-bpanel p{margin:0 0 .8em}.t-bpanel p.off{visibility:visible}</style></noscript>
 </head>
@@ -1293,7 +1306,7 @@ summary > h3.q > span{font:inherit}
         <details class="t-fold"><summary><h2>One session, or the whole treatment.</h2></summary>
         <p class="lede">EgoAgent can read a single session on its own. When you choose, it also reads a new session in light of the earlier ones, bringing back what returns, what shifts, and what develops. Patterns that are hard to hold in mind from week to week come into view.</p></details>
       </section>
-      <section id="t-mind" data-name="Another perspective, not another authority" class="t-secondary">
+      <section id="t-mind" data-name="Another perspective, not another authority" class="t-secondary"><svg class="trace trace-athena t2" viewBox="0 0 60 150" aria-hidden="true" focusable="false"><path d="M27 6 C24 6 21 9 21 13 C21 15 22 17 23 18 C20 19 18 22 18 25 L18 30 L36 30 L36 25 C36 22 34 19 31 18 C32 17 33 15 33 13 C33 9 30 6 27 6 Z" fill="#D6C29A" opacity=".85"/><path d="M23 8 C20 2 32 -2 38 4 C43 9 42 16 39 20 L35 17 C37 14 37 10 34 8 C31 6 25 6 23 8 Z" fill="#C4553F" opacity=".8"/><path d="M20 32 L36 32 L34 96 C34 104 32 112 28 118 C25 112 22 104 22 96 Z" fill="#D6C29A" opacity=".7"/><rect x="45" y="2" width="1.6" height="132" fill="#6FA88A" opacity=".75"/><circle cx="12" cy="52" r="8" fill="#6FA88A" opacity=".45"/></svg>
         <details class="t-fold"><summary><h2>Another perspective, not another authority.</h2></summary>
         <p class="lede">EgoAgent can only think about the session. Drawing on the literature, it reflects on what was felt between the two of you without having experienced it. The formulations it offers are for you to consider, question, and develop.</p></details>
       </section>
