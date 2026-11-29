@@ -1069,7 +1069,7 @@ summary > h3.q > span{font:inherit}
 .r-wlans b{color:var(--head-gold)}
 
 /* therapist page, simplified: titles and badges (draft of 29 November 2026) */
-#pane-therapists .t-watch{text-decoration:none;margin:1.6em auto .2em;width:fit-content;max-width:100%}
+#pane-therapists .t-watch{margin:1.6em auto .2em;width:fit-content;max-width:100%}
 #pane-therapists .t-thumb{width:58px;height:58px;background:#07101A;border:1px solid #2A3B50}
 .t-fold > summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:.7em;min-height:44px}
 .t-fold > summary::-webkit-details-marker{display:none}
@@ -1280,10 +1280,10 @@ summary > h3.q > span{font:inherit}
       <p class="from-patient" id="from-patient" hidden>A patient has sent you this page.</p>
       <div class="centre">
         <h1 class="t-h1">The patient leaves. Something stays behind to be understood. Bring it here.</h1>
-        <a class="watch t-watch" href="egoagent_workspace.html?view=demo">
+        <button class="watch t-watch" id="t-watch" type="button">
           <span class="w-thumb t-thumb"><span class="w-tri"></span></span>
-          <span class="w-txt"><span class="w-h">See how it works</span><small>A short demo with a fictional patient</small></span>
-        </a>
+          <span class="w-txt"><span class="w-h">See how it works</span><small>47 seconds</small></span>
+        </button>
       </div>
     </div>
   </section>
@@ -1338,8 +1338,8 @@ summary > h3.q > span{font:inherit}
     <div class="wrap">
       <div class="centre t-invin">
         <h2>If EgoAgent belongs in your work.</h2>
-        <p class="lede">Professional registration is free. Before you register, see the whole workspace at work in a short demo with a fictional patient.</p>
-        <div class="heroacts"><a class="btn sea" href="#register">Meet your EgoAgent</a><a class="btn rim" href="egoagent_workspace.html?view=demo">See how it works</a></div>
+        <p class="lede">Professional registration is free. Once you are registered, three fictional sample patients are there, so you can try the whole workspace first.</p>
+        <div class="heroacts"><a class="btn sea" href="#register">Meet your EgoAgent</a></div>
       </div>
     </div>
   </section>
@@ -2555,6 +2555,10 @@ summary > h3.q > span{font:inherit}
   addEventListener('pageshow',function(){ wipe(); ans.hidden=true; });
 })();
 </script>
+<div class="fsfilm" id="fsfilm2" hidden role="dialog" aria-modal="true" aria-label="EgoAgent film for therapists">
+  <video id="fsvideo2" src="egoagent_workspace_tour_v13.mp4" poster="egoagent_workspace_tour_v3.jpg" playsinline preload="none"></video>
+  <button class="fsx" id="fsclose2" type="button" aria-label="Close the film"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14"/></svg></button>
+</div>
 <script>
 /* therapist page: six privacy badges, one sentence shown at a time. Nothing moves when another badge is chosen:
    all six sentences share one place, sized for the longest. */
@@ -2566,6 +2570,21 @@ summary > h3.q > span{font:inherit}
     if(speak&&say){ say.textContent=''; setTimeout(function(){ say.textContent=ps[i].textContent; },40); } }
   bs.forEach(function(b,i){ b.addEventListener('click',function(){ pick(i,true); }); });
   pick(0,false);
+})();
+</script>
+<script>
+/* therapist page: "See how it works" plays the short film full screen; it closes with the Close button, the Escape key, or by itself at the end */
+(function(){
+  var w=document.getElementById('t-watch'),o=document.getElementById('fsfilm2'),v=document.getElementById('fsvideo2'),x=document.getElementById('fsclose2');
+  if(!w||!o||!v)return;
+  function open(){v.removeAttribute('controls');o.hidden=false;document.body.style.overflow='hidden';try{v.currentTime=0;}catch(e){} var r=v.play(); if(r&&r.catch)r.catch(function(){}); try{x.focus();}catch(e){}}
+  function close(){try{v.pause();}catch(e){} try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen(); if(document.fullscreenElement)document.exitFullscreen();}catch(e){} o.hidden=true;document.body.style.overflow='';try{v.currentTime=0;}catch(e){} w.focus();}
+  w.addEventListener('click',open);
+  v.addEventListener('click',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); });
+  v.addEventListener('touchend',function(){ if(!v.hasAttribute('controls')) v.setAttribute('controls',''); },{passive:true});
+  x.addEventListener('click',close); v.addEventListener('ended',close);
+  v.addEventListener('webkitendfullscreen',function(){if(v.ended||(v.duration&&v.currentTime>v.duration-0.6))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.hidden)close();});
 })();
 </script>
 </body>

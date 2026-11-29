@@ -1103,6 +1103,7 @@ function each(list,fn){Array.prototype.forEach.call(list,fn);}
 /* ---------- who is here ---------- */
 var SAMPLE_ME={first:'A.',last:'Smith',email:'a.smith@practice.example',country:'United States',state:'New York',prof:'Physician (MD or DO)',lic:'123456',kind:'returning',sample:true,'in':true};
 var me=null;
+if(DEMO){ var who=sget('ea-auth'); if(!who||!who['in']){ location.replace('index.html#register'); return; } }   /* the demo opens only after registration */
 if(!DEMO){
   me=sget('ea-auth');
   if(!me||!me['in']){
