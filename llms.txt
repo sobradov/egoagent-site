@@ -2,7 +2,7 @@
 
 > AI to help your therapist help you.
 
-Your session, thought through again by your therapist, with AI.
+Your session ends. Your therapist keeps thinking. Now, with AI.
 
 ## For patients
 
@@ -12,7 +12,7 @@ Your session, thought through again by your therapist, with AI.
 
 ## For therapists
 
-- The patient leaves. Something stays behind to be understood. Bring it here.
+- The patient leaves. The session stays. Bring it here.
 - One session, or the whole treatment.
 - Another perspective, not another authority.
 - Beyond a professional boundary, the working space opens only to verified clinicians.
