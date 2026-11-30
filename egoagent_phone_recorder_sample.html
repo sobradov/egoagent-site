@@ -50,6 +50,13 @@ a.home{display:inline-flex;align-items:center;min-height:48px}
 #dim.on{display:flex}
 #dim .t{font-size:44px;font-variant-numeric:tabular-nums}
 #dim button{background:#000;border-color:#3a3532;color:#8a8580;text-align:center;max-width:320px}
+#memobtn{background:#3a1410;border-color:var(--red);color:#fff;min-height:96px;font-size:26px;text-align:center;font-weight:700}
+#memostop{min-height:120px;font-size:30px;border-color:var(--ink)}
+.prompts{margin:10px 0 12px;padding:0 0 0 1.3em}
+.prompts li{margin:6px 0;font-size:22px}
+.prompts.sm li{font-size:19px;color:var(--dim)}
+.note2{color:var(--gold);font-weight:700}
+h2{color:var(--gold);font-size:26px;line-height:1.2;margin:18px 0 6px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -73,6 +80,7 @@ a.home{display:inline-flex;align-items:center;min-height:48px}
 <div id="list1" role="radiogroup" aria-label="Patients"></div>
 <button class="main" type="button" id="toready" disabled aria-describedby="why1">Continue</button>
 <p class="small" id="why1">Choose a patient first.</p>
+<label class="toggle"><input type="checkbox" id="memoon" checked> Ask for my memo after each session</label>
 </section>
 
 <!-- 2 · ready -->
@@ -136,8 +144,66 @@ a.home{display:inline-flex;align-items:center;min-height:48px}
 <p id="len6"></p>
 <p id="del6"></p>
 </div>
+<div id="memooffer">
+<h2>Now your memo</h2>
+<p>One to two minutes, spoken, before any AI reading.</p>
+<ul class="prompts">
+<li>What stood out</li>
+<li>My main hunch</li>
+<li>What I felt in the room</li>
+<li>What I'm unsure of</li>
+</ul>
+<button type="button" id="memobtn">● Record my memo</button>
+<button type="button" id="memoskip">Skip for this session</button>
+<p class="small">The transcript is made in the workspace. It never comes to this phone.</p>
+</div>
+<div id="nomemo" hidden>
 <p>The transcript is made in the workspace. It never comes to this phone.</p>
+<p id="nomemotxt" class="small"></p>
 <button class="main" type="button" id="again">Record another session</button>
+<p class="small"><a class="home" href="index.html">Back to the EgoAgent site</a></p>
+</div>
+</section>
+
+<!-- 7 · memo: recording -->
+<section id="s7" hidden data-title="Recording your memo">
+<p class="step">After the session</p>
+<h1 tabindex="-1">Recording your memo</h1>
+<p class="who" id="who7"></p>
+<p class="big" id="mclock" aria-hidden="true">0:00</p>
+<div class="meter" aria-hidden="true"><i id="mlvl"></i></div>
+<p class="note2" id="two" hidden>Two minutes. Stop when you are ready.</p>
+<ul class="prompts sm">
+<li>What stood out</li>
+<li>My main hunch</li>
+<li>What I felt in the room</li>
+<li>What I'm unsure of</li>
+</ul>
+<button type="button" id="memostop">■ Stop</button>
+</section>
+
+<!-- 8 · memo: send -->
+<section id="s8" hidden data-title="Send your memo">
+<p class="step">After the session</p>
+<h1 tabindex="-1">Send your memo</h1>
+<div class="box"><p class="who" id="who8"></p><p id="len8"></p></div>
+<button class="main" type="button" id="memosend">Send my memo</button>
+<button type="button" id="memoredo">Record it again</button>
+<button type="button" id="memodel">Delete this memo and skip</button>
+<p class="small">With no connection, the memo waits on this phone and is sent by itself, like the recording.</p>
+<p id="msending" class="small" hidden>Sending…</p>
+</section>
+
+<!-- 9 · memo: done -->
+<section id="s9" hidden data-title="Memo received">
+<h1 tabindex="-1">Memo received in the workspace</h1>
+<div class="box ok">
+<p class="who" id="who9"></p>
+<p id="len9"></p>
+<p>Both sound files were deleted from this phone.</p>
+</div>
+<p>Your memo opens today's process note. The AI reads the session first, on its own. Then it reads your memo.</p>
+<button class="main" type="button" id="again2">Record another session</button>
 <p class="small"><a class="home" href="index.html">Back to the EgoAgent site</a></p>
 </section>
 
@@ -157,13 +223,13 @@ var P=[
  {id:'d',name:'David K.',today:false,consent:'signed',when:'Mondays, Wednesdays and Thursdays'},
  {id:'a',name:'Anna L.',today:false,consent:'sent',when:''}
 ];
-var S={first:null,second:null,start:0,len:0,tm:0,lv:0};
+var S={first:null,second:null,start:0,len:0,tm:0,lv:0,mstart:0,mlen:0,mtm:0,mlv:0};
 var TODAY='Friday 14 August';
 function byId(id){ return P.filter(function(p){ return p.id===id; })[0]; }
 function mmss(ms){ var s=Math.max(0,Math.round(ms/1000)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 function words(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60), x=s%60; return (m?m+' minute'+(m===1?'':'s'):'')+(m&&x?' ':'')+(x||!m?x+' second'+(x===1?'':'s'):''); }
 function go(n){
-  for(var i=0;i<=6;i++) $('s'+i).hidden=(i!==n);
+  for(var i=0;i<=9;i++) $('s'+i).hidden=(i!==n);
   var sec=$('s'+n); document.title='EgoAgent recorder · '+sec.dataset.title;
   var h=sec.querySelector('h1'); try{ h.focus(); }catch(e){} window.scrollTo(0,0);
 }
@@ -222,12 +288,38 @@ function send(){
     var p=byId(S.first);
     $('who6').textContent=p.name; $('len6').textContent=TODAY+' 2026 · '+words(S.len)+' of sound.';
     $('del6').textContent='The recording was deleted from this phone just now.';
-    go(6); say('Received in the workspace. The recording was deleted from this phone.');
+    var ask=$('memoon').checked; $('memooffer').hidden=!ask; $('nomemo').hidden=ask; $('nomemotxt').textContent='';
+    go(6); say('Received in the workspace. The recording was deleted from this phone.'+(ask?' Now your memo: one to two minutes.':''));
   },1600);
 }
 $('sendbtn').onclick=function(){ if($('offline').checked){ $('sendbtn').hidden=true; $('offline').disabled=true; $('waiting').hidden=false; $('online').focus(); say('No connection. One recording is waiting on this phone.'); return; } send(); };
 $('online').onclick=function(){ $('offline').checked=false; send(); };
 $('again').onclick=function(){ S.second=null; reset1(); go(1); };
+$('again2').onclick=function(){ S.second=null; reset1(); go(1); };
+/* ---- the after-session memo ---- */
+function memoStopTimer(){ if(S.mtm){ clearInterval(S.mtm); S.mtm=0; } $('mlvl').style.width='0'; }
+function noMemo(text){ memoStopTimer(); $('memooffer').hidden=true; $('nomemo').hidden=false; $('nomemotxt').textContent=text; go(6); say(text); }
+$('memoskip').onclick=function(){ noMemo('No memo for this session.'); };
+function memoRecord(){
+  if(S.mtm) return;
+  $('who7').textContent=byId(S.first).name; S.mstart=Date.now(); $('mclock').textContent='0:00'; $('two').hidden=true;
+  S.mtm=setInterval(function(){ var d=Date.now()-S.mstart; $('mclock').textContent=mmss(d); S.mlv=Math.max(Math.random()*85, S.mlv*0.8); $('mlvl').style.width=Math.round(S.mlv)+'%';
+    if(d>=120000&&$('two').hidden){ $('two').hidden=false; say('Two minutes. Stop when you are ready.'); } },250);
+  go(7); say('Recording your memo.');
+}
+$('memobtn').onclick=memoRecord;
+$('memostop').onclick=function(){ if(!S.mtm) return; S.mlen=Date.now()-S.mstart; memoStopTimer();
+  $('who8').textContent=byId(S.first).name; $('len8').textContent='Memo · '+words(S.mlen)+' of sound.'; $('msending').hidden=true; $('memosend').hidden=false; $('memoredo').hidden=false; $('memodel').hidden=false;
+  go(8); say('Stopped. '+words(S.mlen)+'.'); };
+$('memoredo').onclick=function(){ memoRecord(); };
+$('memodel').onclick=function(){ noMemo('The memo was deleted from this phone. No memo for this session.'); };
+$('memosend').onclick=function(){
+  $('memosend').hidden=true; $('memoredo').hidden=true; $('memodel').hidden=true; $('msending').hidden=false; $('msending').setAttribute('tabindex','-1'); $('msending').focus(); say('Sending.');
+  setTimeout(function(){
+    $('who9').textContent=byId(S.first).name; $('len9').textContent=TODAY+' 2026 · session: '+words(S.len)+' of sound · memo: '+words(S.mlen)+'.';
+    go(9); say('Memo received in the workspace. Both sound files were deleted from this phone.');
+  },1600);
+};
 go(0);
 })();
 </script>
