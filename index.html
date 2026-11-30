@@ -1364,9 +1364,9 @@ summary > h3.q > span{font:inherit}
         <details class="strip"><summary><h3 class="q"><span>Practical details</span></h3><small>8 questions</small></summary>
           <p class="t-faqctl"><button id="tToggle" type="button">Expand all</button></p>
           <div class="qs">
-        <details><summary><h3 class="q">How does recording work?</h3></summary><p>An app on your device, sound only, in the room or on the call. You press start and stop. The session arrives in that patient's workspace transcribed and filed by date; the audio exists only for transcription. Details are on the Privacy &amp; Security page.</p></details>
+        <details><summary><h3 class="q">How does recording work?</h3></summary><p>An app on your device, sound only, in the room or on the call. You press start and stop. The session arrives in that patient's workspace transcribed and filed by date; the audio exists only for transcription. After the session, the app asks you for a spoken memo of one to two minutes: your own first impression, before any AI reading. One tap skips it. Details are on the Privacy &amp; Security page.</p></details>
         <details><summary><h3 class="q">What does my patient agree to?</h3></summary><p>You send them a unique invitation link. They read the patient page, then complete the written permission — what is recorded, what is done with it, and what stays their choice. Nothing is recorded before it is completed, and any session can go unrecorded if they ask.</p></details>
-        <details><summary><h3 class="q">Is the analysis ever automatic?</h3></summary><p>No. The transcript arrives on its own; analysis waits until you select material and ask.</p></details>
+        <details><summary><h3 class="q">Is the analysis ever automatic?</h3></summary><p>No. The transcript arrives on its own; analysis waits until you select material and ask. The AI then reads the session on its own first, and your memo only after that.</p></details>
         <details><summary><h3 class="q">Who can read the transcript and the consultations?</h3></summary><p>The workspace is built as yours, and the patient page states the same boundary from their side. The precise access architecture is set out on the Privacy &amp; Security page.</p></details>
         <details><summary><h3 class="q">What about deletion and retention?</h3></summary><p>The rules are stated in the patient consent and on the Privacy &amp; Security page, and your own material can be exported before anything is removed.</p></details>
         <details><summary><h3 class="q">Can I bring my own literature?</h3></summary><p>Yes. Upload a PDF and bring it into a consultation. Sources are shown collapsed, marked by pool, and only when they support the point.</p></details>
@@ -1566,7 +1566,7 @@ summary > h3.q > span{font:inherit}
         <fieldset>
           <legend>The plan</legend>
           <p class="pf-row"><span class="pf-k">Plan</span><span class="pf-v">Individual practice &middot; $20 per month <span class="pf-note">&middot; the price is a placeholder</span></span></p>
-          <p class="pf-row"><span class="pf-k">Included</span><span class="pf-v">Analysis of single sessions, with no limit on their number. Several sessions read together count as that many sessions, up to 22 at a time <span class="pf-note">&middot; longer spans are not priced yet</span></span></p>
+          <p class="pf-row"><span class="pf-k">Included</span><span class="pf-v">Analysis of single sessions, with no limit on their number. Several sessions read together count as that many sessions, up to 22 at a time. The after-session memo is included and does not count as a session <span class="pf-note">&middot; longer spans are not priced yet</span></span></p>
           <p class="pf-row"><span class="pf-k">Registration</span><span class="pf-v">Free &middot; the plan begins when you invite your first patient</span></p>
           <p class="pf-row"><span class="pf-k">Status</span><span class="pf-v" id="pl-status">Not started</span></p>
         </fieldset>
@@ -1661,10 +1661,11 @@ summary > h3.q > span{font:inherit}
       <p>This page gathers, in one place, what the site says about recording, storage, access, retention, deletion and vendors. It is a draft. A lawyer has not yet reviewed it, and the wording will change.</p>
       <h2>What is recorded</h2>
       <p>Sound only, on the therapist&rsquo;s device, in the room or on the call. Nothing is recorded until the patient has signed a written consent. Any session can go unrecorded if the patient asks, and the recorder can be stopped partway.</p>
+      <p>After the session, the therapist may record a short spoken memo of their own impressions. The patient is not in it.</p>
       <h2>The audio</h2>
-      <p>Each recording is turned into a written transcript. The sound file is then permanently deleted.</p>
+      <p>Each recording is turned into a written transcript. The sound file is then permanently deleted. The same holds for the therapist&rsquo;s memo.</p>
       <h2>Who can open the transcript</h2>
-      <p>The therapist, and the AI that analyzes it. No person at EgoAgent reads transcripts or analyses. The transcript is the session as spoken, names included.</p>
+      <p>The therapist, and the AI that analyzes it. No person at EgoAgent reads transcripts or analyses. The transcript is the session as spoken, names included. The therapist&rsquo;s memo is opened by the therapist and by the AI, and by no one else.</p>
       <h2>The AI provider</h2>
       <p>The AI provider is bound by a business associate agreement that requires it to keep the material private and forbids any other use. The material is never used to train AI.</p>
       <h2>The analysis</h2>
@@ -1674,7 +1675,8 @@ summary > h3.q > span{font:inherit}
         <li>Transcripts are kept six months after the last session, in case the patient returns, and then deleted. A different length applies only if patient and therapist agreed it in writing.</li>
         <li>A patient can have transcripts deleted sooner, at any time, by telling the therapist.</li>
         <li>In the therapist&rsquo;s workspace, the transcript and the analyses of a day are working copies. When the therapist saves the process note for that day, the working copies are deleted. If no note is saved, they are deleted after six months.</li>
-        <li>The therapist&rsquo;s process notes stay with the therapist, as a therapist&rsquo;s notes always have.</li>
+        <li>The therapist&rsquo;s memo opens the process note for that day and is kept with it.</li>
+      <li>The therapist&rsquo;s process notes stay with the therapist, as a therapist&rsquo;s notes always have.</li>
         <li>If EgoAgent itself ever closes, everything it holds is deleted.</li>
       </ul>
       <h2>Who can enter the workspace</h2>
@@ -1688,7 +1690,8 @@ summary > h3.q > span{font:inherit}
         <li>The names of the vendors: hosting, transcription, AI provider, payment.</li>
         <li>Where the material is stored, and how it is protected.</li>
         <li>Whether a saved process note that holds the full transcript is covered by the promise that transcripts are deleted.</li>
-        <li>The exact start of each six-month period.</li>
+        <li>How the law treats the therapist&rsquo;s spoken memo, and how it is stored.</li>
+      <li>The exact start of each six-month period.</li>
         <li>The wording of every sentence on this page.</li>
       </ul>
       <p><a href="#contact">Contact</a> &middot; <a href="#terms">Terms of service</a> &middot; <a href="#baa">Business associate agreement</a></p>
@@ -1745,6 +1748,7 @@ summary > h3.q > span{font:inherit}
         <li>Whether EgoAgent itself acts as a business associate of each clinician, and signs an agreement with each one.</li>
         <li>The text of that agreement.</li>
         <li>The agreements with every vendor that handles session material.</li>
+      <li>Whether the therapist&rsquo;s spoken memo is covered in the same way as session material.</li>
       </ul>
       <p><a href="#privacy">Privacy &amp; Security</a> &middot; <a href="#terms">Terms of service</a> &middot; <a href="#contact">Contact</a></p>
     </div></div>
