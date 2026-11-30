@@ -443,6 +443,10 @@
 .recmemoon{display:flex;align-items:center;gap:10px;min-height:44px;margin:10px 0 0}
 .recmemoon input{width:24px;height:24px}
 .rectime.was{font-size:26px;margin:8px 0 4px}
+.uplmemo{margin-top:6px}.uplmadd{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px dashed rgba(255,255,255,.35);border-radius:10px;cursor:pointer;font-size:15px;position:relative}
+.uplmadd input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.uplmadd:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.uplmx{min-height:44px;padding:0 12px;margin-left:6px;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.owntag{display:inline-block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:6px 0 2px}
 </style>
 </head>
 <body>
@@ -639,7 +643,7 @@
           <button class="uplbtn" type="button" id="uplopen">⤒ Upload past recordings</button>
           <div class="upl" id="upl" hidden>
             <p><strong>Upload past recordings for <span id="uplname"></span></strong></p>
-            <p class="small">Audio from your phone, iPad or computer. Each file is transcribed, filed to its day as a transcript waiting, and the audio is then deleted.</p>
+            <p class="small">Audio from your phone, iPad or computer. Each file is transcribed, filed to its day as a transcript waiting, and the audio is then deleted. If you recorded a memo for a session, add it beside that file.</p>
             <label class="check"><input type="checkbox" id="uplok">This patient consented to these recordings and to their transcription. Obtaining that consent is my responsibility.</label>
             <div id="uplpick" class="uplpick">
               <label class="uplfile">Choose audio files<input type="file" id="uplinput" accept="audio/*,.m4a,.mp3,.wav,.aac" multiple></label>
@@ -742,7 +746,8 @@
 
     <div class="paper">
       <h3>3 · Your own thoughts</h3>
-      <textarea class="ta" id="own" placeholder="Whatever comes to mind about this hour." aria-label="Your own thoughts"></textarea>
+      <textarea class="ta" id="own" placeholder="Whatever comes to mind about this hour." aria-label="Your own thoughts" aria-describedby="ownwhen"></textarea>
+      <p class="small" id="ownwhen"></p>
       <h3 style="margin-top:12px">Questions to carry to the next session</h3>
       <textarea class="ta" id="carry" placeholder="Questions for you to think about, one per line." aria-label="Questions to carry to the next session"></textarea>
     </div>
@@ -1326,7 +1331,7 @@ function showDay(n,quiet){
   } else if(x&&x.k==='saved'){
     h='<strong>'+lab+'</strong><br><span class="chip final">Process note saved</span> private to you<br><button class="btn" type="button" id="dayopen">Open the note</button>';
   } else if(x&&x.k==='temp'){
-    var s=SES[x.sid]; h='<strong>'+lab+'</strong><br>'; if(memoOf(x)) h+='<span class="chip">Memo</span> spoken right after the session<br>';
+    var s=SES[x.sid]; h='<strong>'+lab+'</strong><br>'; if(memoOf(x)) h+='<span class="chip">Memo</span> '+(x.src==='uploaded'?'from an uploaded recording':'spoken right after the session')+'<br>';
     if(x.an.length) h+='<span class="chip temp">Transcript</span> '+s.min+' minutes · temporary<br><span class="chip temp">Analysis ready</span> '+x.an.map(function(a){return esc(aname(a,true));}).join(' + ')+' · temporary<br>';
     else h+='<span class="chip temp">Transcript waiting</span> '+s.min+' minutes'+(x.src==='uploaded'?' · from an uploaded recording':'')+' · temporary<br>'+(x.src==='uploaded'?'<span class="small">The audio file was deleted after transcription.</span><br>':'');
     h+='<button class="btn" type="button" id="dayopen">Open this day</button>';
@@ -1375,7 +1380,13 @@ function resetUpl(){ files=[]; ulist.innerHTML=''; ugo.hidden=true; uok.checked=
   if(p.consent.st!=='signed'){ uok.disabled=true; uok.parentElement.style.opacity=.5; ulist.innerHTML='<p class="small">'+esc(p.name)+' has not signed the consent form, so nothing can be uploaded.</p>'; }
   else { uok.disabled=false; uok.parentElement.style.opacity=1; } }
 function showList(pre){
-  ulist.innerHTML=(pre||'')+files.map(function(f,i){ return '<div class="uplrow"><strong>'+esc(f.name)+'</strong> <span class="small">· '+f.size+'</span><br>'+(f.err?'<span class="small uplerr" role="status">'+esc(f.err)+'</span><br>':'')+'<span class="small">Session date</span> <input type="date" data-i="'+i+'" value="'+f.date+'" min="2026-08-01" max="2026-08-14" aria-label="Session date for '+esc(f.name)+'"></div>'; }).join('');
+  ulist.innerHTML=(pre||'')+files.map(function(f,i){ return '<div class="uplrow"><strong>'+esc(f.name)+'</strong> <span class="small">· '+f.size+'</span><br>'+(f.err?'<span class="small uplerr" role="status">'+esc(f.err)+'</span><br>':'')+'<span class="small">Session date</span> <input type="date" data-i="'+i+'" value="'+f.date+'" min="2026-08-01" max="2026-08-14" aria-label="Session date for '+esc(f.name)+'">'+
+      (f.memo?'<div class="uplmemo"><span class="chip">Memo</span> '+esc(f.memo)+' <button type="button" class="uplmx" data-x="'+i+'" aria-label="Remove the memo for '+esc(f.name)+'">Remove</button></div>'
+             :'<div class="uplmemo"><label class="uplmadd">＋ Add the memo for this session<input type="file" data-m="'+i+'" accept="audio/*,.m4a,.mp3,.wav,.aac" aria-label="Memo recording for '+esc(f.name)+'"></label></div>')+'</div>'; }).join('');
+  each(ulist.querySelectorAll('input[data-m]'),function(m){
+    m.onclick=function(e){ var f=files[+m.dataset.m]; if(f.sample){ e.preventDefault(); f.memo='Memo '+f.name.replace('Session recording ',''); showList(); } };
+    m.onchange=function(){ if(m.files&&m.files[0]){ files[+m.dataset.m].memo=m.files[0].name; showList(); } }; });
+  each(ulist.querySelectorAll('.uplmx'),function(b){ b.onclick=function(){ delete files[+b.dataset.x].memo; showList(); }; });
   each(ulist.querySelectorAll('input[type=date]'),function(d){ d.onchange=function(){ files[+d.dataset.i].date=d.value; }; });
   ugo.hidden=!files.length;
 }
@@ -1385,15 +1396,15 @@ pickBox.addEventListener('click',function(e){ if(uok.checked) return; e.preventD
   toast(p.consent.st!=='signed'?p.name+' has not signed the consent form, so nothing can be uploaded.':'First tick the box above: the patient consented to these recordings.');
   if(!uok.disabled){ try{ uok.focus(); }catch(x){} } },true);
 uinput.onchange=function(){ files=[].map.call(uinput.files,function(f){ var mb=f.size/1048576; return {name:f.name,size:(mb>=1?mb.toFixed(1)+' MB':Math.max(1,Math.round(f.size/1024))+' KB'),date:iso(new Date(f.lastModified))}; }); uinput.value=''; showList(); };
-$('uplsample').onclick=function(){ var again=files.length===3&&ulist.querySelectorAll('input[type=date]').length===3; files=[{name:'Session recording 3 Aug.m4a',size:'38.2 MB',date:'2026-08-03'},{name:'Session recording 4 Aug.m4a',size:'41.7 MB',date:'2026-08-04'},{name:'Session recording 7 Aug.m4a',size:'39.5 MB',date:'2026-08-07'}]; showList(); if(again) toast('The three sample files are listed below, each with its date.'); };
+$('uplsample').onclick=function(){ var again=files.length===3&&ulist.querySelectorAll('input[type=date]').length===3; files=[{name:'Session recording 3 Aug.m4a',size:'38.2 MB',date:'2026-08-03',sample:true},{name:'Session recording 4 Aug.m4a',size:'41.7 MB',date:'2026-08-04',sample:true},{name:'Session recording 7 Aug.m4a',size:'39.5 MB',date:'2026-08-07',sample:true}]; showList(); if(again) toast('The three sample files are listed below, each with its date.'); };
 ugo.onclick=function(){
   var p=P(), out=[], left=[];
   files.forEach(function(f){
     var d=new Date((f.date||'2026-08-01')+'T12:00:00'), label=DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
     var inMonth=d.getFullYear()===YEAR&&d.getMonth()===MONTH, past=d<new Date(YEAR,MONTH,TODAY+1);
     if(inMonth&&d.getDate()<=TODAY&&!p.days[d.getDate()]){
-      p.days[d.getDate()]={k:'temp',sid:'s4',an:[],src:'uploaded'};
-      out.push('<div class="uplrow">✓ '+esc(f.name)+'<br><span class="small">Filed to '+label+' · transcript waiting · audio deleted</span></div>');
+      p.days[d.getDate()]={k:'temp',sid:'s4',an:[],src:'uploaded'}; if(f.memo) p.days[d.getDate()].memo='yes';
+      out.push('<div class="uplrow">✓ '+esc(f.name)+'<br><span class="small">Filed to '+label+' · transcript waiting · audio deleted</span>'+(f.memo?'<br><span class="small">✓ '+esc(f.memo)+' · filed as the start of that day\'s note · audio deleted</span>':'')+'</div>');
     } else if(inMonth&&d.getDate()<=TODAY){
       f.err='Not filed: '+label+' already has an entry on the calendar. Change the date below, then file it again.'; left.push(f);
     } else if(!past){
@@ -1494,9 +1505,24 @@ var MPROMPTS=["What stood out", "My main hunch", "What I felt in the room", "Wha
 /* a day has a memo when one was spoken: sample days carry a prepared one; a day recorded here has one only if "Record my memo" was used */
 function memoOf(d){ if(!d||d.k==='absent'||!d.sid) return null; if(d.src==='recorded'||d.src==='uploaded') return d.memo==='yes'?(MEMO[d.sid]||null):null; return MEMO[d.sid]||null; }
 function memoLen(m){ return Math.floor(m.sec/60)+' min '+(m.sec%60)+' s'; }
+/* the therapist's own thoughts, split by when they were written: before the first AI reading, or after it.
+   Nothing is marked on the prepared sample notes, where this is not known. */
+function ownParts(d){ var t=(d.own||'').trim(); if(!t) return null;
+  if(!d.an.length) return {none:t};
+  if(d.ownPre===undefined) return {plain:t};
+  var pre=(d.ownPre||'').trim(); if(!pre) return {after:t};
+  if(t.indexOf(pre)===0) return {before:pre,after:t.slice(pre.length).trim()};
+  return {after:t,changed:true}; }
+function ownHTML(d){ var o=ownParts(d); if(!o) return '<span class="small">None written.</span>';
+  var f=function(x){ return esc(x).replace(/\n/g,'<br>'); }, tag=function(x){ return '<span class="owntag">'+x+'</span><br>'; };
+  if(o.plain) return f(o.plain);
+  if(o.none) return tag('Written with no AI reading')+f(o.none);
+  var h=''; if(o.before) h+=tag('Written before the AI reading')+f(o.before);
+  if(o.after) h+=(h?'<br>':'')+tag(o.changed?'Changed after the AI reading':'Added after the AI reading')+f(o.after);
+  return h; }
 function memoHTML(d){ var m=memoOf(d);
   if(!m) return '<h3>Your memo</h3><p class="small">No memo for this session.</p>';
-  return '<h3>Your memo</h3><span class="small">Spoken right after the session · '+memoLen(m)+' · before any AI reading · the sound file is deleted</span><br><span class="sampletag" style="margin:8px 0 0">Prepared sample text</span><p class="memotext">'+esc(m.text).replace(/(What stood out|My main hunch|What I felt in the room|What I'm unsure of):/g,'<br><strong>$1:</strong>').replace(/^<br>/,'')+'</p>'; }
+  return '<h3>Your memo</h3><span class="small">'+(d.src==='uploaded'?'From an uploaded recording':'Spoken right after the session')+' · '+memoLen(m)+' · before any AI reading · the sound file is deleted</span><br><span class="sampletag" style="margin:8px 0 0">Prepared sample text</span><p class="memotext">'+esc(m.text).replace(/(What stood out|My main hunch|What I felt in the room|What I'm unsure of):/g,'<br><strong>$1:</strong>').replace(/^<br>/,'')+'</p>'; }
 function cmpHTML(d,ro){ var m=memoOf(d); if(!m) return '';
   var h='<h3>Your memo and the AI readings</h3>';
   if(!d.an.length) return ro?'':h+'<p class="small">No analysis has been run for this day, so there is nothing to compare.</p>';
@@ -1631,6 +1657,7 @@ $('run').onclick=function(){
   var chips=runBox.querySelectorAll('.chip'), i=0;
   (function step(){
     if(i<chips.length){ chips[i].textContent='ready'; chips[i].className='chip final'; i++; setTimeout(step,350); return; }
+    if(d.ownPre===undefined) d.ownPre=(d.own||'');   /* what stood in "Your own thoughts" when the first AI reading was run */
     c.list.forEach(function(a){ var k=aid(a); d.an=d.an.filter(function(x){return aid(x)!==k;}); d.an.push(a); });
     save(); btn.disabled=false; btn.textContent='Run the analysis'; drawAll(); openStage(5,true);
   })();
@@ -1662,7 +1689,7 @@ function updNote(){
   var d=Wd(); if(!d||d.k!=='temp') return; var mk=marksOf(d);
   function pl(k,w){return k+' '+w+(k===1?'':'s');}
   function line(m){ var x=countMarks(m); if(!x[0]&&!x[1]) return ': no marks yet.'; return ': '+pl(x[0],'comment')+', '+pl(x[1],'question')+' with '+(x[1]===1?'its answer':'answers')+'.'; }
-  $('n0').textContent=memoOf(d)?'First, your memo, spoken right after the session.':'No memo for this session.'; var cm=!!(memoOf(d)&&cmpStd(d)); $('n2b').hidden=!cm; $('n2b').textContent=cm?'Where your memo and the analyses agree, and where they differ.':'';
+  $('n0').textContent=memoOf(d)?(d.src==='uploaded'?'First, your memo, from an uploaded recording.':'First, your memo, spoken right after the session.'):'No memo for this session.'; var cm=!!(memoOf(d)&&cmpStd(d)); $('n2b').hidden=!cm; $('n2b').textContent=cm?'Where your memo and the analyses agree, and where they differ.':'';
   $('n1').textContent='1. The full transcript, with your marks on it'+line(mk.tx);
   $('n2').textContent=d.an.length?'2. The analyses, with your marks on them'+line(mk.an):'2. No analyses: none were run for this day.';
   var own=(d.own||'').trim(), carry=(d.carry||'').trim(), cq=carry?carry.split(/\n+/).filter(function(x){return x.trim();}).length:0;
@@ -1674,6 +1701,7 @@ function drawNote(){
   var tx=$('p-tx'), an=$('p-an'), st=tx.scrollTop, sa=an.scrollTop;
   tx.innerHTML=txHTML(d); an.innerHTML=anHTML(d); $('p-memo').innerHTML=memoHTML(d); var pc=$('p-cmp'), ch=cmpHTML(d); pc.hidden=!ch; pc.innerHTML=ch; tx.scrollTop=st; an.scrollTop=sa;
   $('own').value=d.own||''; $('carry').value=d.carry||'';
+  $('ownwhen').textContent=d.an.length?'An AI reading has been run. What you add from now on is marked “added after the AI reading”.':'No AI reading has been run yet. What you write now is marked “written before the AI reading”.';
   var c=d.an.length, n=S.W.n;
   $('savebox').innerHTML='<strong>Save as the process note for '+dshort(n)+'?</strong><br>When you save, the temporary items are deleted: the transcript'+(c===0?' as a separate file':(c===1?' and the analysis as separate files':(c===2?' and both analyses as separate files':' and all '+(NUMW[c]||c)+' analyses as separate files')))+'. What remains is this single note, with everything above in it, kept private to you.';
   $('keepmsg').hidden=true; updNote();
@@ -1775,7 +1803,7 @@ function openNote(){
   $('fntitle').textContent=p.name+' · '+dlabel(n)+' 2026'; $('fnsub').textContent='Saved '+(d.when||dshort(n))+'. What was saved is never changed.';
   var own=(d.own||'').trim(), carry=(d.carry||'').trim();
   $('fnbody').innerHTML='<div class="paper">'+memoHTML(d)+'</div><div class="paper">'+txHTML(d,true)+'</div><div class="paper">'+anHTML(d,true)+'</div>'+(cmpHTML(d,true)?'<div class="paper">'+cmpHTML(d,true)+'</div>':'')+
-    '<div class="paper"><h3>3 · Your own thoughts</h3><p>'+(own?esc(own).replace(/\n/g,'<br>'):'<span class="small">None written.</span>')+'</p><h3 style="margin-top:12px">Questions to carry to the next session</h3><p>'+(carry?esc(carry).replace(/\n/g,'<br>'):'<span class="small">None written.</span>')+'</p></div>'+
+    '<div class="paper"><h3>3 · Your own thoughts</h3><p>'+ownHTML(d)+'</p><h3 style="margin-top:12px">Questions to carry to the next session</h3><p>'+(carry?esc(carry).replace(/\n/g,'<br>'):'<span class="small">None written.</span>')+'</p></div>'+
     ((d.later||[]).length?'<div class="paper"><h3>Added later</h3>'+d.later.map(function(l){ return '<div class="cmt" style="margin:8px 0"><strong>Added '+esc(l.when)+':</strong> '+esc(l.text)+'</div>'; }).join('')+'</div>':'');
   var o=document.querySelector('.toast'); if(o) o.remove();
   fn.hidden=false; document.body.style.overflow='hidden'; fn.scrollTop=0; $('fnclose').focus();
