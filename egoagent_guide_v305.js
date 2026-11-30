@@ -187,7 +187,7 @@
   function ask(q) {
     q = String(q || '').trim(); if (!q) { if (!emptyTold) { emptyTold = true; add('Type your question in the box first' + (SR ? ', or tap the microphone.' : '.'), 'g'); } try { inp.focus(); } catch (e) {} return; }
     emptyTold = false; add(q, 'u'); inp.value = '';
-    if (!isDemo && (/\bsee how (it|this|that)\s+works?\b|\bdemo\w*\b|\bdemonstrat\w*\b/i.test(q) || (/^(therapists|register|signin)$/.test(view()) && /\b(film|video|tour)s?\b/i.test(q)))) { say(SEEHOW, 'From the therapist page'); return; }
+    if (!isDemo && /\bsee how (it|this|that)\s+work(s|ed)?\b|\bdemo(s|ed)?\b|\bdemonstrat\w*\b/i.test(q)) { say(SEEHOW, 'From the therapist page'); return; }
     if (/\b(this page|on the page|page about|summar)/i.test(q)) {
       var heads = [], root = isDemo ? D.body : D.querySelector('main[id^="pane-"]:not([hidden])');
       if (root) root.querySelectorAll('h1,h2').forEach(function (h) { if (!h.closest('details') || h.closest('details').hasAttribute('data-gd-plain')) { var t = clean(h.textContent); if (t && heads.indexOf(t) < 0) heads.push(t); } });
