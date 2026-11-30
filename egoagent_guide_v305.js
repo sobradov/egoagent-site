@@ -96,6 +96,7 @@
   var VOICE = 'A note on voice: your browser turns your speech into text, and with some browsers that happens on the browser maker’s own servers. EgoAgent keeps nothing of it. You can always type instead.';
   var voiceTold = false, emptyTold = false;
   var SEEHOW = 'The therapist page has a short film of the workspace. Tap “See how it works” under the first line. The workspace itself, with three fictional sample patients to try, opens after you register. Registration is free.';
+  var MEMOQ = 'What is the after-session memo?', MEMORE = /\bmemos?\b/i;
   var COUNT = 'Single sessions have no limit on their number. Several sessions read together count as that many sessions, up to 22 at a time. The after-session memo is included and does not count as a session. Longer spans are not priced yet.';
   var COST = 'Registration is free. The plan begins when you invite your first patient. The price shown, 20 dollars per month, is a placeholder. Your patients pay nothing.';
   var CUR = {
@@ -169,9 +170,10 @@
   function toks(t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-zЀ-ӿ؀-ۿ0-9]+/).filter(function (w) { return w.length > 1 && STOP.indexOf(' ' + w + ' ') < 0; }).map(function (w) { return w.length > 5 ? w.slice(0, 5) : w; }); }
   function search(qtext) {
     var qt = toks(qtext); if (!qt.length || !KB || !KB.length) return null;
-    var df = {}; KB.forEach(function (d) { if (!d.tk) { d.tq = toks(d.q); d.tk = toks(d.q + ' ' + d.a); } var seen = {}; d.tk.forEach(function (w) { if (!seen[w]) { seen[w] = 1; df[w] = (df[w] || 0) + 1; } }); });
-    var N = KB.length, best = null;
-    KB.forEach(function (d) {
+    var pool = MEMORE.test(qtext) ? KB : KB.filter(function (d) { return !(d.faq && d.q === MEMOQ); });
+    var df = {}; pool.forEach(function (d) { if (!d.tk) { d.tq = toks(d.q); d.tk = toks(d.q + ' ' + d.a); } var seen = {}; d.tk.forEach(function (w) { if (!seen[w]) { seen[w] = 1; df[w] = (df[w] || 0) + 1; } }); });
+    var N = pool.length, best = null;
+    pool.forEach(function (d) {
       var sc = 0, hit = 0;
       qt.forEach(function (w) { var idf = Math.log(1 + N / (1 + (df[w] || 0))); var inQ = d.tq.indexOf(w) >= 0, inA = d.tk.indexOf(w) >= 0; if (inQ) sc += 0.8 * idf; if (inA) sc += idf; if (inQ || inA) hit++; });
       sc = sc / Math.sqrt(4 + d.tk.length / 12) * (0.5 + hit / qt.length) * (d.faq ? 1.15 : 1) * (d.where === here() ? 1.6 : 1);
@@ -193,6 +195,9 @@
       if (root) root.querySelectorAll('h1,h2').forEach(function (h) { if (!h.closest('details') || h.closest('details').hasAttribute('data-gd-plain')) { var t = clean(h.textContent); if (t && heads.indexOf(t) < 0) heads.push(t); } });
       if (heads.length) { say('This page has these parts:\n' + heads.slice(0, 8).join('\n')); return; }
     }
+    var memoQ = !isDemo && MEMORE.test(q);
+    if (memoQ && view() !== 'everyone' && view() !== 'consent' && /\b(plan|plans|included|include|includes|count|counts|counted|cost|costs|price|priced|pricing|extra|pay|paid|free|fee|fees|charge|charged)\b/i.test(q)) { say(COUNT, 'From the plan page'); return; }
+    if (memoQ) { var goM = function () { var d = null; KB.forEach(function (x) { if (!d && x.faq && x.q === MEMOQ) d = x; }); render(d || search(q)); }; if (!KB) buildKB(goM); else goM(); return; }
     if (WORK[view()] && /\b(patient|miriam|transcript|session|note|analys)/i.test(q) && /\b(said|say|wrote|read|show|tell|what did)/i.test(q)) { say(NOSEE); return; }
     if (view() !== 'everyone' && view() !== 'consent' && /\b(cost|costs|price|priced|pricing|fee|fees|pay|paid|charge|charged|subscription|how much|free)\b/i.test(q)) { say(COST, 'From the plan page'); return; }
     if ((view() === 'everyone' || view() === 'consent') && /\b(therapist|doctor|analyst|psychiatrist)\b/i.test(q) && /\b(say no|says no|refuse|refuses|decline|declines|not want|doesn.?t want|does not want|won.?t|unwilling)\b/i.test(q)) { say('When you are ready, ask. It is a question, not a demand, and your therapist can say no.', 'From the patient page'); return; }
@@ -200,13 +205,13 @@
     if (view() !== 'everyone' && view() !== 'consent' && /\bsessions?\b/i.test(q) && /\b(count|counts|counted|counting|how many|limit|limits|included)\b/i.test(q)) { say(COUNT, 'From the plan page'); return; }
     if (isDemo && /\b(recording|recordings|audio|sound file|sound)\b/i.test(q)) { say(CUR.demo.qs[1][1], 'From this page'); return; }
     if (/\b(are|r) (you|u)\b.*\b(ai|a\.i\.|real|human|person|robot|bot|machine|alive|chatgpt|claude)\b|\bwho are you\b|\bwhat are you\b/i.test(q)) { say(WHOAMI); return; }
-    var go = function () {
-      var d = search(q);
+    function render(d) {
       if (!d) { say('I could not find that on the EgoAgent site. Try asking it another way. If the site does not cover it, the Contact page reaches a person.'); home(false); return; }
       var body = trimForVoice(d.a);
       var m = add(body, 'g', 'From ' + d.where + (d.faq ? ': “' + d.q + '”' : '')); speak(body);
       if (d.el && d.el.isConnected && d.el.offsetParent !== null) { clearActs(); btn('Show me where', 'main', function () { show(d.el); }); btn('Back to the questions', '', home); }
-    };
+    }
+    var go = function () { render(search(q)); };
     if (!KB) buildKB(go); else go();
   }
   function show(el) {
