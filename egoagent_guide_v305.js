@@ -122,7 +122,7 @@
       ['Can you see my patients?', NOSEE]] },
     demo: { hi: 'Hello. Ask me anything about how the working space works, by voice or in writing. Or start with one of these.', qs: [
       ['How does it work, step by step?', 'Six steps. Set up your workspace. Each patient gets one space and one calendar of the treatment. After the session, the recording is transcribed, the sound file is deleted, and the transcript waits as a temporary item. You speak a short memo, or skip it. You choose one or more perspectives for the AI’s analysis; the AI reads the session before it reads your memo. You read, think, and save one process note for the day. Then the day is complete: the note is kept, and the transcript and analyses are deleted.'],
-      ['What is kept, and what is deleted?', 'The sound files, of the session and of your memo, are deleted as soon as they are transcribed. The transcript and the analyses are temporary: when you save the process note for that day they are deleted, and if no note is saved within six months the transcript is deleted on its own. Your process note is kept for the treatment, under the same protection as your own process notes. Your memo opens that note.'],
+      ['What is kept, and what is deleted?', 'The sound files, of the session and of your memo, are deleted as soon as they are transcribed. The transcript and the analyses are temporary: when you save the process note for that day they are deleted, and if no note is saved within six months the transcript and your memo are deleted on their own. Your process note is kept for the treatment, under the same protection as your own process notes. Your memo opens that note.'],
       ['Can the AI see my other patients?', 'Each patient has a separate space. The AI reads only the material you select for that analysis, and nothing is analyzed until you ask.']] }
   };
   function cur() { var v = view(); return CUR[v] || (WORK[v] ? CUR.work : CUR.everyone); }
@@ -138,7 +138,7 @@
       var q = clean(spaced(s)), a = clean(spaced(c)); if (q && a.length > 20) out.push({ q: q, a: a, where: where, el: d, faq: true });
     });
     root.querySelectorAll('h1,h2,h3').forEach(function (h) {
-      var hd = h.closest('details'); if (hd && !hd.hasAttribute('data-gd-plain')) return; var parts = [], n = (hd && h.closest('summary')) ? h.closest('summary').nextElementSibling : h.nextElementSibling, k = 0;
+      if (h.closest('#memorule, #p-memo, #p-cmp, .memobox')) return; var hd = h.closest('details'); if (hd && !hd.hasAttribute('data-gd-plain')) return; var parts = [], n = (hd && h.closest('summary')) ? h.closest('summary').nextElementSibling : h.nextElementSibling, k = 0;
       while (n && k < 4 && !/^H[1-3]$/.test(n.tagName)) { if (n.tagName === 'P' || n.tagName === 'UL' || n.hasAttribute('data-gd-read')) parts.push(clean(spaced(n))); if (!n.hasAttribute('data-gd-skip')) k++; n = n.nextElementSibling; }
       var a = parts.join(' '); /* a heading may name what follows it in its own words (data-gd-q), so an opening line is not taken for a question */ if (a.length > 30) out.push({ q: clean(h.getAttribute('data-gd-q') || h.textContent), a: a, where: where, el: h });
     });
@@ -154,7 +154,7 @@
       var h = sec.querySelector('h2,h3'); if (!h) return;
       var bits = [];
       sec.querySelectorAll('p, .small, .box, li').forEach(function (el) {
-        if (el.closest('.seg') || el.querySelector('.who') || el.querySelector('p, .small, .box')) return;
+        if (el.closest('.seg') || el.closest('#memorule, #p-memo, #p-cmp, .memobox') || el.querySelector('.who') || el.querySelector('p, .small, .box')) return;
         var t = clean(spaced(el)).replace(/^Stage \d of \d\s*\u00b7[^A-Z]*?(?=[A-Z][a-z])/, '').replace(/^[^\u00b7]{0,40}\u00b7\s*(?=[A-Z])/, ''); if (t.length > 25 && bits.indexOf(t) < 0) bits.push(t);
       });
       var sents = bits.join(' ').replace(/\b([A-Z])\.(?=\s)/g, '$1\u2024').split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(function (x) { return x.replace(/\u2024/g, '.'); });
@@ -189,15 +189,15 @@
   function ask(q) {
     q = String(q || '').trim(); if (!q) { if (!emptyTold) { emptyTold = true; add('Type your question in the box first' + (SR ? ', or tap the microphone.' : '.'), 'g'); } try { inp.focus(); } catch (e) {} return; }
     emptyTold = false; add(q, 'u'); inp.value = '';
+    var memoQ = MEMORE.test(q);
+    if (memoQ && view() !== 'everyone' && view() !== 'consent' && /\b(plan|plans|included|include|includes|count|counts|counted|cost|costs|price|priced|pricing|extra|pay|paid|free|fee|fees|charge|charged)\b/i.test(q)) { say(COUNT, 'From the plan page'); return; }
+    if (memoQ) { var goM = function () { var d = null; KB.forEach(function (x) { if (!d && x.faq && x.q === MEMOQ) d = x; }); render(d || search(q)); }; if (!KB) buildKB(goM); else goM(); return; }
     if (!isDemo && /\bsee how (it|this|that)\s+work(s|ed)?\b|\bdemo(s|ed)?\b|\bdemonstrat\w*\b/i.test(q)) { say(SEEHOW, 'From the therapist page'); return; }
     if (/\b(this page|on the page|page about|summar)/i.test(q)) {
       var heads = [], root = isDemo ? D.body : D.querySelector('main[id^="pane-"]:not([hidden])');
       if (root) root.querySelectorAll('h1,h2').forEach(function (h) { if (!h.closest('details') || h.closest('details').hasAttribute('data-gd-plain')) { var t = clean(h.textContent); if (t && heads.indexOf(t) < 0) heads.push(t); } });
       if (heads.length) { say('This page has these parts:\n' + heads.slice(0, 8).join('\n')); return; }
     }
-    var memoQ = !isDemo && MEMORE.test(q);
-    if (memoQ && view() !== 'everyone' && view() !== 'consent' && /\b(plan|plans|included|include|includes|count|counts|counted|cost|costs|price|priced|pricing|extra|pay|paid|free|fee|fees|charge|charged)\b/i.test(q)) { say(COUNT, 'From the plan page'); return; }
-    if (memoQ) { var goM = function () { var d = null; KB.forEach(function (x) { if (!d && x.faq && x.q === MEMOQ) d = x; }); render(d || search(q)); }; if (!KB) buildKB(goM); else goM(); return; }
     if (WORK[view()] && /\b(patient|miriam|transcript|session|note|analys)/i.test(q) && /\b(said|say|wrote|read|show|tell|what did)/i.test(q)) { say(NOSEE); return; }
     if (view() !== 'everyone' && view() !== 'consent' && /\b(cost|costs|price|priced|pricing|fee|fees|pay|paid|charge|charged|subscription|how much|free)\b/i.test(q)) { say(COST, 'From the plan page'); return; }
     if ((view() === 'everyone' || view() === 'consent') && /\b(therapist|doctor|analyst|psychiatrist)\b/i.test(q) && /\b(say no|says no|refuse|refuses|decline|declines|not want|doesn.?t want|does not want|won.?t|unwilling)\b/i.test(q)) { say('When you are ready, ask. It is a question, not a demand, and your therapist can say no.', 'From the patient page'); return; }
