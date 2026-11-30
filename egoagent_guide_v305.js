@@ -139,7 +139,7 @@
     root.querySelectorAll('h1,h2,h3').forEach(function (h) {
       var hd = h.closest('details'); if (hd && !hd.hasAttribute('data-gd-plain')) return; var parts = [], n = (hd && h.closest('summary')) ? h.closest('summary').nextElementSibling : h.nextElementSibling, k = 0;
       while (n && k < 4 && !/^H[1-3]$/.test(n.tagName)) { if (n.tagName === 'P' || n.tagName === 'UL' || n.hasAttribute('data-gd-read')) parts.push(clean(spaced(n))); if (!n.hasAttribute('data-gd-skip')) k++; n = n.nextElementSibling; }
-      var a = parts.join(' '); if (a.length > 30) out.push({ q: clean(h.textContent), a: a, where: where, el: h });
+      var a = parts.join(' '); /* a heading may name what follows it in its own words (data-gd-q), so an opening line is not taken for a question */ if (a.length > 30) out.push({ q: clean(h.getAttribute('data-gd-q') || h.textContent), a: a, where: where, el: h });
     });
   }
   function buildKB(done) {
