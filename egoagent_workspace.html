@@ -432,6 +432,16 @@
 /* audit item 63: skip to content */
 .skip{position:absolute;left:0;top:0;z-index:100;font:inherit;color:#111;background:#E0B85A;border:0;border-radius:0 0 8px 0;padding:10px 16px;min-height:44px}
 .skip:not(:focus){width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the after-session memo (draft of 29 November 2026) */
+.memobox{border:1px solid var(--gold-soft,#8a7340);border-left:4px solid var(--gold,#e0b85a);border-radius:10px;padding:10px 14px;margin:12px 0}
+.memobox h3,#p-memo h3,#p-cmp h3{margin:0 0 4px}
+.memotext{margin:8px 0 2px;line-height:1.55}
+.cmpl{margin:4px 0 8px;padding-left:1.2em}.cmpl li{margin:6px 0;line-height:1.5}
+.recmemo{border-top:1px solid rgba(255,255,255,.18);margin-top:14px;padding-top:10px}
+.recmemo ul{margin:6px 0 10px;padding-left:1.2em}.recmemo li{margin:3px 0}
+.recmemoon{display:flex;align-items:center;gap:10px;min-height:44px;margin:10px 0 0}
+.recmemoon input{width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -481,14 +491,14 @@
         <div class="flink l12" style="--i:2" aria-hidden="true"><span></span></div>
         <section class="zone z2" style="--i:3" aria-labelledby="z2h">
           <header><span class="zn">02</span><h3 id="z2h">In your workspace</h3><span class="ztag tmp">Temporary</span></header>
-          <ul><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span class="ft"><b>Transcript</b><span>Made from the recording.</span></span></li><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="ft"><b>AI analyses</b><span>Through the perspectives you choose.</span></span></li><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M15 19l1-3 4-4 2 2-4 4z"/></svg></span><span class="ft"><b>Your comments</b><span>Your marks, questions and thoughts.</span></span></li></ul>
+          <ul><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span class="ft"><b>Transcript</b><span>Made from the recording.</span></span></li><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg></span><span class="ft"><b>Your memo</b><span>Spoken right after the session, before any AI reading.</span></span></li><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="ft"><b>AI analyses</b><span>Through the perspectives you choose.</span></span></li><li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M15 19l1-3 4-4 2 2-4 4z"/></svg></span><span class="ft"><b>Your comments</b><span>Your marks, questions and thoughts.</span></span></li></ul>
           <p class="gone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg><span><b>Audio</b> is deleted as soon as the transcript is made.</span></p>
         </section>
         <div class="flink l23" style="--i:4" aria-hidden="true"><span></span></div>
         <section class="zone z3" style="--i:5" aria-labelledby="z3h">
           <header><span class="zn">03</span><h3 id="z3h">Kept</h3><span class="ztag prv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private</span></header>
           <div class="pnote"><b>Process note</b><span>One note for the day, saved in that patient's space.</span></div>
-          <ul class="pparts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>The full transcript</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Every AI analysis you chose, in full</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M15 19l1-3 4-4 2 2-4 4z"/></svg>All your comments</li></ul>
+          <ul class="pparts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>The full transcript</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>Your memo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Every AI analysis you chose, in full</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M15 19l1-3 4-4 2 2-4 4z"/></svg>All your comments</li></ul>
         </section>
       </div>
       <div class="frules" style="--i:6">
@@ -706,6 +716,7 @@
       <div class="field"><input class="inp" id="myname" type="text" placeholder="Example: a perspective I name “Late Winnicott, with attention to play”." aria-label="Name of your own perspective"></div>
       <div class="field"><textarea class="ta" id="mytext" placeholder="What should this perspective attend to?" aria-label="What your own perspective attends to"></textarea></div>
       <button class="keep" type="button" id="mykeep">Keep in my library</button> <span class="small" id="mymsg" role="status"></span></div>
+    <div class="box" id="memorule"></div>
     <div class="box" id="runlist" aria-live="polite"></div>
     <button class="btn" type="button" id="run">Run the analysis</button>
     </div>
@@ -719,10 +730,14 @@
     <div id="note-main">
     <p class="muted">Work on it as on paper. On a larger screen the transcript and the analyses sit side by side; tapping a passage of an analysis lights up the lines of the transcript it reads. Tap any passage, or highlight a few words, in either one. Add your own comment, or ask a question and keep the answer. Write your own thoughts at the end. Use any of these, or none, on any day.</p>
 
+    <div class="paper" id="p-memo"></div>
+
     <div class="papers">
     <div class="paper" id="p-tx"></div>
     <div class="paper" id="p-an"></div>
     </div>
+
+    <div class="paper" id="p-cmp" hidden></div>
 
     <div class="paper">
       <h3>3 · Your own thoughts</h3>
@@ -733,8 +748,10 @@
 
     <div class="note">
       <p class="tag">Included in this note</p>
+      <p id="n0"></p>
       <p id="n1"></p>
       <p id="n2"></p>
+      <p id="n2b" hidden></p>
       <p id="n3"></p>
       <p class="small">Every question you asked is kept with its answer, beside the words it was about.</p>
     </div>
@@ -1308,7 +1325,7 @@ function showDay(n,quiet){
   } else if(x&&x.k==='saved'){
     h='<strong>'+lab+'</strong><br><span class="chip final">Process note saved</span> private to you<br><button class="btn" type="button" id="dayopen">Open the note</button>';
   } else if(x&&x.k==='temp'){
-    var s=SES[x.sid]; h='<strong>'+lab+'</strong><br>';
+    var s=SES[x.sid]; h='<strong>'+lab+'</strong><br>'; if(memoOf(x)) h+='<span class="chip">Memo</span> spoken right after the session<br>';
     if(x.an.length) h+='<span class="chip temp">Transcript</span> '+s.min+' minutes · temporary<br><span class="chip temp">Analysis ready</span> '+x.an.map(function(a){return esc(aname(a,true));}).join(' + ')+' · temporary<br>';
     else h+='<span class="chip temp">Transcript waiting</span> '+s.min+' minutes'+(x.src==='uploaded'?' · from an uploaded recording':'')+' · temporary<br>'+(x.src==='uploaded'?'<span class="small">The audio file was deleted after transcription.</span><br>':'');
     h+='<button class="btn" type="button" id="dayopen">Open this day</button>';
@@ -1394,7 +1411,7 @@ function recStop(){ if(R.tick){ clearInterval(R.tick); R.tick=null; } R.timers.f
 function mmss(t){ return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); }
 function openRec(pid){
   recStop(); if(!pid||!S.pts[pid]) pid=S.cur;
-  R.p=(pid&&S.pts[pid])?pid:(S.order[0]||null); R.ph='idle'; R.t=0; R.ask=false; R.from=document.activeElement;
+  R.p=(pid&&S.pts[pid])?pid:(S.order[0]||null); R.ph='idle'; R.t=0; R.ask=false; R.m=null; R.mt=0; R.from=document.activeElement;
   try{ history.scrollRestoration='manual'; history.pushState({ea:'rec'},''); R.hist=true; }catch(e){ R.hist=false; }   /* the browser's Back button closes the recorder, and asks first while a recording runs */
   var o=document.querySelector('.toast'); if(o) o.remove();
   rec.hidden=false; document.body.style.overflow='hidden'; drawRec(); $('recclose').focus();
@@ -1437,11 +1454,15 @@ function drawRec(){
     $('recstay').onclick=function(){ R.ask=false; drawRec(); try{ ($('recstopb')||$('recsend')).focus(); }catch(e){} };
     return;
   }
-  if(R.ph==='idle') h+='<button class="recbig" type="button" id="recstart">● Start recording</button>';
+  if(R.ph==='idle') h+='<button class="recbig" type="button" id="recstart">● Start recording</button><label class="recmemoon"><input type="checkbox" id="recmemoon"'+(S.memoOn===false?'':' checked')+'> Ask for my memo after each session</label>';
   if(R.ph==='on') h+='<p class="recstat recon" role="status"><span class="recdot"></span>Recording · sound only</p><button class="recbig stop" type="button" id="recstopb">■ Stop</button>';
   if(R.ph==='stopped') h+='<p class="recstat" role="status">Recording stopped. Nothing has been sent yet.</p><button class="recbig" type="button" id="recsend">Process and send</button><button class="recbig plain" type="button" id="recdiscard">Discard this recording</button>';
   if(R.ph==='proc'||R.ph==='done') h+='<ul class="recsteps" id="recsteps" aria-live="polite"><li>Transcribing the recording</li><li>Transcript filed to '+esc(p.name)+', '+dlabel(TODAY)+'</li><li>Sound file deleted</li></ul>';
-  if(R.ph==='done') h+='<button class="recbig" type="button" id="rectx">Open the transcript</button><button class="recbig plain" type="button" id="recdone">Close</button>';
+  if(R.ph==='done'){
+    if(S.memoOn!==false&&!R.m) h+='<div class="recmemo"><p><strong>Now your memo.</strong> One to two minutes, spoken, before any AI reading.</p><ul><li>What stood out</li><li>My main hunch</li><li>What I felt in the room</li><li>What I\'m unsure of</li></ul><button class="recbig" type="button" id="recmemo">● Record my memo</button><button class="recbig plain" type="button" id="recskip">Skip for this session</button></div>';
+    else if(R.m==='on') h+='<div class="recmemo"><p class="recstat recon" role="status"><span class="recdot"></span>Recording your memo · <span id="recmt">'+mmss(R.mt)+'</span></p><ul><li>What stood out</li><li>My main hunch</li><li>What I felt in the room</li><li>What I\'m unsure of</li></ul><button class="recbig stop" type="button" id="recmstop">■ Stop</button></div>';
+    else h+=(R.m==='sent'?'<p class="recstat" role="status">✓ Memo filed as the start of today\'s note. Its sound file is deleted. In this '+WORD+' a prepared sample memo is used.</p>':(R.m==='skip'?'<p class="recstat" role="status">No memo for this session.</p>':''))+'<button class="recbig" type="button" id="rectx">Open the transcript</button><button class="recbig plain" type="button" id="recdone">Close</button>';
+  }
   h+='<p class="small" style="text-align:center;margin-top:14px">In this '+WORD+' no sound is captured and the microphone is never switched on. A prepared sample session of 46 minutes is used.</p>';
   recBody.innerHTML=h;
   var sel=$('recp'); if(sel) sel.onchange=function(){ R.p=sel.value; drawRec(); };
@@ -1451,15 +1472,46 @@ function drawRec(){
   if($('recsend')) $('recsend').onclick=function(){
     R.ph='proc'; drawRec();
     [0,1,2].forEach(function(i){ R.timers.push(setTimeout(function(){ var li=$('recsteps').children[i]; li.classList.add('ok');
-      if(i===2){ var q=S.pts[R.p]; q.days[TODAY]={k:'temp',sid:'s4',an:[],src:'recorded'}; var was=S.W?S.W.p:null; S.cur=R.p; S.W={p:R.p,n:TODAY}; picked=TODAY; ctxSel=null; wkSel=null; save(); drawAll(); R.ph='done'; drawRec(); each($('recsteps').children,function(x){x.classList.add('ok');}); $('rectx').focus(); }
+      if(i===2){ var q=S.pts[R.p]; q.days[TODAY]={k:'temp',sid:'s4',an:[],src:'recorded'}; var was=S.W?S.W.p:null; S.cur=R.p; S.W={p:R.p,n:TODAY}; picked=TODAY; ctxSel=null; wkSel=null; save(); drawAll(); R.ph='done'; drawRec(); each($('recsteps').children,function(x){x.classList.add('ok');}); ($('recmemo')||$('rectx')).focus(); }
     },700*(i+1))); });
   };
+  if($('recmemoon')) $('recmemoon').onchange=function(){ S.memoOn=this.checked; save(); };
+  if($('recmemo')) $('recmemo').onclick=function(){ R.m='on'; R.mt=0; drawRec(); R.tick=setInterval(function(){ R.mt++; var e=$('recmt'); if(e) e.textContent=mmss(R.mt); },1000); $('recmstop').focus(); };
+  if($('recskip')) $('recskip').onclick=function(){ R.m='skip'; drawRec(); $('rectx').focus(); };
+  if($('recmstop')) $('recmstop').onclick=function(){ recStop(); R.m='sent'; var q=S.pts[R.p]; if(q&&q.days[TODAY]){ q.days[TODAY].memo='yes'; save(); drawAll(); } drawRec(); $('rectx').focus(); };
   if($('rectx')) $('rectx').onclick=function(){ closeRec(); openStage(3,true); };
   if($('recdone')) $('recdone').onclick=closeRec;
 }
 $('recopen').onclick=function(){ openRec(S.cur); };
 
 /* ============================================================ STAGE 3: after the session ============================================================ */
+/* ---------- the after-session memo: sample text, and where it meets the AI readings ---------- */
+var MEMO={"m14": {"sec": 78, "text": "What stood out: the facade. It came three times: the scaffolding at the hospital, her drawing, and the building finished the week her mother died. My main hunch: for her a finished thing is a dead thing, so she keeps opening it again. What I felt in the room: a pull to let the hour run over. I was uneasy saying that we had to stop. What I'm unsure of: whether the scream she holds back from her husband is also meant for me, when I end the session."}, "s4": {"sec": 66, "text": "What stood out: the four days. The call is returned only once the sister has gone from upset to worried, and the same move was made toward me with Monday's message. My main hunch: this is a way of arriving wanted, not only expected. The other person is made to do the missing. What I felt in the room: relief at the arrival, and a small irritation about the message, which I did not say. What I'm unsure of: whether saying that I did wonder on Monday would help, or would reward the delay."}};
+var CMP={"m14": {"only": ["what you felt in the room: the pull to let the hour run over, and your unease at saying stop. The AI reads the words. It was not in the room."], "per": {"GP": ["a", "The facade, three times, and finishing tied to her mother's death. This is your main hunch, almost word for word."], "FR": ["d", "The AI reading stresses an aggressive wish inside the mourning: wanting the letter to make her mother cry. Your memo does not mention the letter."], "EGO": ["a", "“Don't close it yet”, arriving just as the hour ends. You felt the same pull in the room."], "KB": ["d", "The AI reading hears the session holding a grief that had no words. Your memo speaks of your unease at the ending, not of holding."], "OR": ["d", "The AI reading centres on a mother who cannot be reached. Your memo centres on finishing."], "KO": ["a", "The scream held back from her husband. You ask whether it is also meant for you; the AI reading sees the same turn of roles."], "TF": ["a", "The ending of the session as the live moment. Your question about being the one who closes is the AI reading's question too."], "WI": ["d", "The AI reading notes that this time she let the ending stand, and joked. Your memo records your unease, not her new step."], "SP": ["d", "The AI reading hears the letter as a wish to be mirrored. Your memo does not mention the letter."], "RE": ["a", "Both of you are inside the pattern: you are the one who says “we have to stop”. Your memo says so from your side."], "IP": ["d", "The AI reading would slow down Friday night and ask what she felt at eleven. Your memo does not go there."], "IS": ["d", "The AI reading names a principle: what she offers is real only if the other is visibly moved. Your memo does not name it."], "AT": ["a", "“Don't close it yet” as a protest at separation. It fits your hunch that finished means lost."], "LA": ["a", "“Facade” as the word that insists. It is what stood out to you."], "NEURO": ["a", "Finished means someone is lost: the AI reading calls it a learned prediction, tested at the end of each session. It matches your hunch and your unease."]}}, "s4": {"only": ["what you felt in the room: relief, and a small irritation you did not say. The AI reads the words. It was not in the room."], "per": {"GP": ["a", "The same move made toward the sister and toward you. It is what stood out to you."], "FR": ["d", "The AI reading stresses a quiet aggression in making the other wait. Your memo speaks of being wanted, not of hostility, though you note your own irritation."], "EGO": ["d", "The AI reading follows a rationalisation giving way: “I thought I was busy”. Your memo does not mention it."], "KB": ["a", "The worry is put into the other person, who then carries it. Your hunch says the other is made to do the missing."], "OR": ["a", "One who waits and one who is waited for; being wanted has to be produced. This is close to your main hunch."], "KO": ["d", "The AI reading points to a hidden reverse side: a self who waits by the phone. Your memo does not go there."], "TF": ["a", "The pattern is brought into the room with the Monday message. The AI reading asks what you were meant to feel; your memo says what you did feel."], "WI": ["d", "The AI reading hears “nothing to bring” as a test of simply being here. Your memo starts from the four days, not from that opening."], "SP": ["a", "“Wanted, and not only expected”: the need to matter in particular. It is your main hunch."], "RE": ["a", "You did wonder on Monday, and the AI reading says that saying so would make the pattern a two-person fact. It is the very thing you are unsure of."], "IP": ["d", "The AI reading would ask what happens on days one, two and three. Your memo does not ask."], "IS": ["d", "The AI reading stresses that the understanding was made between the two of you. Your memo speaks of the pattern, not of how it was found."], "AT": ["a", "Closeness approached by first making distance. It fits your hunch."], "LA": ["a", "Expected set against wanted. These are your words too."], "NEURO": ["d", "The AI reading hears the laugh as a moment of play after being met without reproach. Your memo records relief and irritation, not play."]}}};
+var MPROMPTS=["What stood out", "My main hunch", "What I felt in the room", "What I'm unsure of"];
+
+/* a day has a memo when one was spoken: sample days carry a prepared one; a day recorded here has one only if "Record my memo" was used */
+function memoOf(d){ if(!d||d.k==='absent'||!d.sid) return null; if(d.src==='recorded'||d.src==='uploaded') return d.memo==='yes'?(MEMO[d.sid]||null):null; return MEMO[d.sid]||null; }
+function memoLen(m){ return Math.floor(m.sec/60)+' min '+(m.sec%60)+' s'; }
+function memoHTML(d){ var m=memoOf(d);
+  if(!m) return '<h3>Your memo</h3><p class="small">No memo for this session.</p>';
+  return '<h3>Your memo</h3><span class="small">Spoken right after the session · '+memoLen(m)+' · before any AI reading · the sound file is deleted</span><br><span class="sampletag" style="margin:8px 0 0">Prepared sample text</span><p class="memotext">'+esc(m.text).replace(/(What stood out|My main hunch|What I felt in the room|What I'm unsure of):/g,'<br><strong>$1:</strong>').replace(/^<br>/,'')+'</p>'; }
+function cmpHTML(d){ var m=memoOf(d); if(!m) return '';
+  var h='<h3>Your memo and the AI readings</h3><span class="small">The AI read the session on its own first. Then it read your memo.</span>';
+  if(!d.an.length) return h+'<p class="small">No analysis has been run for this day, so there is nothing to compare yet.</p>';
+  var c=CMP[d.sid]||{per:{},only:[]}, ag=[], df=[], seen={};
+  function put(rel,label,text){ var k=label+text; if(seen[k]) return; seen[k]=1; (rel==='a'?ag:df).push('<li><strong>'+esc(label)+':</strong> '+esc(text)+'</li>'); }
+  d.an.forEach(function(a){ var nm=aname(a,true).replace(' + neuropsychoanalytic integration','');
+    if(a.mine){ put('d',nm,'in this '+WORD+' a perspective you write yourself has no prepared comparison. On the real site the AI writes it.'); return; }
+    var x=c.per[a.key]; if(x) put(x[0],nm,x[1]);
+    if(a.neuro&&a.key!=='NEURO'&&c.per.NEURO) put(c.per.NEURO[0],'Neuropsychoanalytic integration',c.per.NEURO[1]); });
+  (c.only||[]).forEach(function(t){ put('d','Only in your memo',t); });
+  h+='<br><span class="sampletag" style="margin:8px 0 0">Prepared sample text</span>';
+  h+='<p class="tag" style="margin:12px 0 2px">Where you agree</p>'+(ag.length?'<ul class="cmpl">'+ag.join('')+'</ul>':'<p class="small">Nothing in these readings repeats your memo.</p>');
+  h+='<p class="tag" style="margin:12px 0 2px">Where you differ</p><ul class="cmpl">'+df.join('')+'</ul>';
+  return h; }
+function drawMemoRule(){ var el=$('memorule'); if(!el) return; var d=Wd(); if(!d||d.k!=='temp'){ el.hidden=true; return; } el.hidden=false;
+  el.textContent=memoOf(d)?'The AI reads the session on its own first. It does not see your memo until its reading is written. Then it reads your memo and shows where the two agree and where they differ.':'No memo for this session, so there is nothing to compare with the AI reading.'; }
 function turnHTML(t){ return '<p><span class="who">'+t[0]+':</span> '+esc(t[1])+'</p>'; }
 function drawAfter(){
   var box=$('after'), d=Wd();
@@ -1473,6 +1525,7 @@ function drawAfter(){
     '<div class="transcript">'+s.turns.slice(0,2).map(turnHTML).join('')+'<div id="txrest" class="txmore" hidden>'+s.turns.slice(2).map(turnHTML).join('')+'</div>'+
     '<p class="small"><span id="txdots">'+(more?'… ':'')+'</span>'+nwords(d.sid)+' words · '+s.min+' minutes · status: <span class="chip temp">temporary</span></p></div>'+
     (more?'<button class="act" type="button" id="txtoggle" aria-expanded="false">Show the whole transcript</button>':'')+
+    '<div class="memobox">'+memoHTML(d)+'</div>'+
     '<div class="box">The sound file is already gone. The transcript waits here until you save the process note for this day.</div>'+
     '<div class="box" style="border-left-color: var(--temp)"><strong>Deleted automatically on '+delDate(n)+'</strong><br><span class="small">If no process note is saved within six months, this transcript is deleted on its own. This period is set in one place for the whole workspace.</span></div>'+
     '<button class="btn" type="button" data-go="4">Choose perspectives</button> <button class="btn ghost" type="button" data-go="5">'+(d.an.length?'Open the process note':'Go straight to the note')+'</button>';
@@ -1602,6 +1655,7 @@ function updNote(){
   var d=Wd(); if(!d||d.k!=='temp') return; var mk=marksOf(d);
   function pl(k,w){return k+' '+w+(k===1?'':'s');}
   function line(m){ var x=countMarks(m); if(!x[0]&&!x[1]) return ': no marks yet.'; return ': '+pl(x[0],'comment')+', '+pl(x[1],'question')+' with '+(x[1]===1?'its answer':'answers')+'.'; }
+  $('n0').textContent=memoOf(d)?'First, your memo, spoken right after the session.':'No memo for this session.'; var cm=!!(memoOf(d)&&d.an.length); $('n2b').hidden=!cm; $('n2b').textContent=cm?'Where your memo and the analyses agree, and where they differ.':'';
   $('n1').textContent='1. The full transcript, with your marks on it'+line(mk.tx);
   $('n2').textContent=d.an.length?'2. The analyses, with your marks on them'+line(mk.an):'2. No analyses: none were run for this day.';
   var own=(d.own||'').trim(), carry=(d.carry||'').trim(), cq=carry?carry.split(/\n+/).filter(function(x){return x.trim();}).length:0;
@@ -1611,7 +1665,7 @@ function drawNote(){
   var d=Wd(), ok=d&&d.k==='temp'; $('note-none').hidden=!!ok; $('note-main').hidden=!ok;
   if(!ok){ $('note-none').innerHTML=(d&&d.k==='saved')?nostage('The note for '+dlabel(S.W.n)+' is saved. What was saved is never changed; later thoughts are added below it.',[['Open the saved note',6],['Go to the calendar',2,1]]):nostage('No day is open. Open a day with a transcript to work on its note.',[['Go to the calendar',2],['Record a session','rec',1]]); return; }
   var tx=$('p-tx'), an=$('p-an'), st=tx.scrollTop, sa=an.scrollTop;
-  tx.innerHTML=txHTML(d); an.innerHTML=anHTML(d); tx.scrollTop=st; an.scrollTop=sa;
+  tx.innerHTML=txHTML(d); an.innerHTML=anHTML(d); $('p-memo').innerHTML=memoHTML(d); var pc=$('p-cmp'), ch=cmpHTML(d); pc.hidden=!ch; pc.innerHTML=ch; tx.scrollTop=st; an.scrollTop=sa;
   $('own').value=d.own||''; $('carry').value=d.carry||'';
   var c=d.an.length, n=S.W.n;
   $('savebox').innerHTML='<strong>Save as the process note for '+dshort(n)+'?</strong><br>When you save, the temporary items are deleted: the transcript'+(c===0?' as a separate file':(c===1?' and the analysis as separate files':(c===2?' and both analyses as separate files':' and all '+(NUMW[c]||c)+' analyses as separate files')))+'. What remains is this single note, with everything above in it, kept private to you.';
@@ -1633,6 +1687,7 @@ function answerFor(seg){
 }
 function readLine(){
   var d=Wd(), n=S.W.n, parts=['the transcript of '+dlabel(n)], days=[], old=false;
+  if(memoOf(d)) parts.push('your memo');
   if(d.an.length) parts.push('the '+(d.an.length===1?'analysis':'analyses')+' you ran for it');
   d.an.forEach(function(a){ (a.days||[]).forEach(function(k){ if(k!==n&&days.indexOf(k)<0) days.push(k); }); if(a.oldai) old=true; });
   days.sort(function(a,b){return a-b;});
@@ -1694,7 +1749,7 @@ function drawSaved(){
   d.an.forEach(function(a){ h+='<div class="row"><div>Analysis, '+esc(aname(a,true))+'</div><span class="chip wait">Deleted</span></div>'; });
   h+='<p class="small">On '+esc(p.name)+'\'s calendar, '+dshort(n)+' now shows green.</p>';
   h+='<div class="note" style="margin-top:14px"><p class="tag">Process note · '+n+' Aug 2026 · saved '+esc(d.when||dshort(n))+'</p>'+
-     '<p class="small">The transcript and analyses with your marks, your thoughts, and your questions to carry. <button class="linkbtn" type="button" id="fnopen">Open the full note</button></p>'+
+     '<p class="small">'+(memoOf(d)?'Your memo, the':'The')+' transcript and analyses with your marks, your thoughts, and your questions to carry. <button class="linkbtn" type="button" id="fnopen">Open the full note</button></p>'+
      '<div id="later">'+(d.later||[]).map(function(l){ return '<div class="cmt" style="margin:8px 0"><strong>Added '+esc(l.when)+':</strong> '+esc(l.text)+'</div>'; }).join('')+'</div>'+
      '<h3>Add a later thought</h3><p class="small">Something that came to you that night, or before the next session. It is added below the note with its date. What you saved is never changed.</p>'+
      '<textarea class="ta" id="latertxt" aria-label="A later thought" placeholder="Example: I dreamt about the drawing. Was I the one who couldn\'t let the session end?"></textarea>'+
@@ -1712,7 +1767,7 @@ function openNote(){
   var d=Wd(); if(!d) return; var p=Wp(), n=S.W.n;
   $('fntitle').textContent=p.name+' · '+dlabel(n)+' 2026'; $('fnsub').textContent='Saved '+(d.when||dshort(n))+'. What was saved is never changed.';
   var own=(d.own||'').trim(), carry=(d.carry||'').trim();
-  $('fnbody').innerHTML='<div class="paper">'+txHTML(d,true)+'</div><div class="paper">'+anHTML(d,true)+'</div>'+
+  $('fnbody').innerHTML='<div class="paper">'+memoHTML(d)+'</div><div class="paper">'+txHTML(d,true)+'</div><div class="paper">'+anHTML(d,true)+'</div>'+(cmpHTML(d)?'<div class="paper">'+cmpHTML(d)+'</div>':'')+
     '<div class="paper"><h3>3 · Your own thoughts</h3><p>'+(own?esc(own).replace(/\n/g,'<br>'):'<span class="small">None written.</span>')+'</p><h3 style="margin-top:12px">Questions to carry to the next session</h3><p>'+(carry?esc(carry).replace(/\n/g,'<br>'):'<span class="small">None written.</span>')+'</p></div>'+
     ((d.later||[]).length?'<div class="paper"><h3>Added later</h3>'+d.later.map(function(l){ return '<div class="cmt" style="margin:8px 0"><strong>Added '+esc(l.when)+':</strong> '+esc(l.text)+'</div>'; }).join('')+'</div>':'');
   var o=document.querySelector('.toast'); if(o) o.remove();
@@ -1843,7 +1898,7 @@ $('pgsay').onclick=function(){
 each(document.querySelectorAll('.wsfoot a[href^="index.html"]'),function(a){ a.addEventListener('click',function(){ sset('ea-from',HERE); }); });
 
 /* ============================================================ draw everything ============================================================ */
-function drawAll(){ drawPatients(); drawAfter(); drawScope(); drawNote(); drawSaved(); drawEgo(); }
+function drawAll(){ drawPatients(); drawAfter(); drawScope(); drawNote(); drawSaved(); drawEgo(); drawMemoRule(); }
 drawAll(); syncAll();
 (function(){
   var pend=sget('ea-pend'), was=S.open;
